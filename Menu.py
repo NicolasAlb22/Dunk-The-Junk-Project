@@ -7,7 +7,7 @@ screen = pg.display.set_mode((0, 0))
 pg.display.set_caption("Dunk the Junk")
 running = True
 
-bk = pg.image.load("Images/menu.jpg")
+bk = pg.image.load("Images/menu_.jpg")
 play = pg.image.load("Images/play.webp")
 
 class Bouton:
