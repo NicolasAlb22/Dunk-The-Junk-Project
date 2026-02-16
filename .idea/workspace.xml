@@ -6,7 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="f67a52b9-0716-4ace-b47b-674ee3c9323a" name="Changes" comment="modif">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Background.py" beforeDir="false" afterPath="$PROJECT_DIR$/Background.py" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Trajectoires.py" beforeDir="false" afterPath="$PROJECT_DIR$/Trajectoires.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -22,6 +22,7 @@
   </component>
   <component name="Git.Settings">
     <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+    <option name="UPDATE_TYPE" value="REBASE" />
   </component>
   <component name="GitHubPullRequestSearchHistory">{
   &quot;lastFilter&quot;: {
@@ -29,12 +30,12 @@
     &quot;assignee&quot;: &quot;ElouannCharlez&quot;
   }
 }</component>
-  <component name="GithubPullRequestsUISettings"><![CDATA[{
-  "selectedUrlAndAccountId": {
-    "url": "https://github.com/NicolasAlb22/Dunk-The-Junk-Project",
-    "accountId": "3f405f67-b79a-4c78-b52b-5b4fab0d4973"
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/NicolasAlb22/Dunk-The-Junk-Project&quot;,
+    &quot;accountId&quot;: &quot;3f405f67-b79a-4c78-b52b-5b4fab0d4973&quot;
   }
-}]]></component>
+}</component>
   <component name="ProjectColorInfo">{
   &quot;associatedIndex&quot;: 8
 }</component>
@@ -46,6 +47,7 @@
   <component name="PropertiesComponent"><![CDATA[{
   "keyToString": {
     "Python.Background.executor": "Run",
+    "Python.Trajectoires.executor": "Run",
     "RunOnceActivity.ShowReadmeOnStart": "true",
     "RunOnceActivity.git.unshallow": "true",
     "git-widget-placeholder": "main",
@@ -111,5 +113,8 @@
   <component name="VcsManagerConfiguration">
     <MESSAGE value="modif" />
     <option name="LAST_COMMIT_MESSAGE" value="modif" />
+  </component>
+  <component name="com.intellij.coverage.CoverageDataManagerImpl">
+    <SUITE FILE_PATH="coverage/Dunk_The_Junk_Project$Trajectoires.coverage" NAME="Trajectoires Coverage Results" MODIFIED="1770738050743" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>

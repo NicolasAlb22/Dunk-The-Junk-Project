@@ -1,12 +1,10 @@
 class Argent:
     def __init__(self):
-        self.initialiser_argent(self)
+        self.initialiser_argent()
+    def initialiser_argent(self):
+        self.somme = 0
 
     def ajoute_argent(self, ajout):
-        self.argent += ajout
-        if self.argent < 0:
-            self.initialiser_argent()
-
-    def initialiser_argent(self):
-        self.argent = 0
-
+        self.somme += ajout
+        if self.somme < 0:
+            initialiser_argent(argent)
