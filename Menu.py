@@ -2,31 +2,41 @@ import pygame
 import pygame as pg
 
 bk = pg.image.load("Images/menu_.jpg")
-play = pg.image.load("Images/play.webp")
 running = True
 
 class Game:
     def __init__(self):
         pg.init()
-        Game.screen = pg.display.set_mode((0, 0))
+        self.screen = pg.display.set_mode((0, 0))
         pg.display.set_caption("Dunk the Junk")
-        Game.running = True
-
+        self.running = True
+        self.play = pg.image.load("Images/menu.jpg")
     def run(self):
-        while Game.running:
-            Game.screen.blit(bk, (0, 0))
+        play = Bouton(self.play, 100, 100, 100, 100)
+        pg.display.flip()
+        while self.running:
+            self.screen.blit(bk, (0, 0))
+            play.draw()
             pg.display.flip()
             for event in pg.event.get():
                 if event.type == pg.QUIT:
-                    Game.running = False
+                    self.running = False
                 elif event.type == pg.KEYDOWN:
                     if event.key == pg.K_ESCAPE:
-                        Game.running = False
+                        self.running = False
         pg.quit()
+
+class Bouton(Game):
+    def __init__(self,img, x, y, width, height):
+        super().__init__()
+        self.img = img
+        self.rect = pg.Rect(x, y, width, height)
+    def draw(self):
+        self.screen.blit(self.img, (self.rect.x, self.rect.y))
+
 if __name__ == "__main__":
     game = Game()
     game.run()
-
 
 class Niv:
     id = 0
@@ -50,16 +60,11 @@ class Demo(Game):
         self.curr = Niv1
     def run(self):
         self.curr.draw()
-if __name__ == '__main__':
+#if __name__ == '__main__':
     demo = Demo()
     demo.run()
 
-class Bouton:
-    def __init__(self,img, x, y, width, height):
-        self.img = img
-        self.rect = pg.Rect(x, y, width, height)
-    def draw(self):
-        self.blit(self.img, (self.rect.x, self.rect.y))
+
 
 B1 = Bouton(play,50, 50, 50, 50)
 
