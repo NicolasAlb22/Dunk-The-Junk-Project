@@ -11,14 +11,17 @@ class Game:
         pg.display.set_caption("Dunk the Junk")
         self.running = True
         self.play = pg.image.load("Images/menu.jpg")
+
     def run(self):
-        play = Bouton(self.play, 100, 100, 100, 100)
+        self.play = Bouton(self.play, 100, 100, 1000, 1000)
         pg.display.flip()
         while self.running:
             self.screen.blit(bk, (0, 0))
-            play.draw()
+            self.play.draw()
             pg.display.flip()
             for event in pg.event.get():
+                if self.play.click(event):
+                    self.running = False
                 if event.type == pg.QUIT:
                     self.running = False
                 elif event.type == pg.KEYDOWN:
@@ -31,8 +34,19 @@ class Bouton(Game):
         super().__init__()
         self.img = img
         self.rect = pg.Rect(x, y, width, height)
+
     def draw(self):
+        souris_pos = pg.mouse.get_pos()
         self.screen.blit(self.img, (self.rect.x, self.rect.y))
+        if self.rect.collidepoint(souris_pos):
+            pg.draw.rect(self.screen, (255, 255, 255), self.rect, 2)
+
+    def click(self, event):
+        if event.type == pg.MOUSEBUTTONDOWN:
+            if event.button == 1:
+                if self.rect.collidepoint(event.pos):
+                    return True
+        return False
 
 if __name__ == "__main__":
     game = Game()
@@ -63,12 +77,5 @@ class Demo(Game):
 #if __name__ == '__main__':
     demo = Demo()
     demo.run()
-
-
-
-B1 = Bouton(play,50, 50, 50, 50)
-
-
-
 
 pg.quit()
