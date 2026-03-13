@@ -146,11 +146,28 @@ while continuer:
         dechet = reset_balle(dechet)
 
     # --- DESSIN ---
-    fenetre.fill((50, 80, 120))  # Fond bleu gris
+    fenetre.fill((50, 80, 120))  # Fond
 
-    # Dessin de la cible
+    # Variable métier : le seuil de profondeur de la poubelle
+    seuil_fond_poubelle = 0.38
+
+    # 1. Si la balle est "loin" (derrière la poubelle), on la dessine AVANT
+    if dechet['echelle'] < seuil_fond_poubelle:
+        taille = max(int(30 * dechet['echelle']), 4)
+        pygame.draw.circle(fenetre, (100, 255, 100), (int(dechet['x']), int(dechet['y'])), taille)
+
+    # 2. On dessine la poubelle (le rectangle)
     pygame.draw.rect(fenetre, (30, 30, 30), poub_rect)
     pygame.draw.rect(fenetre, (200, 200, 200), poub_rect, 2)
+
+    # 3. Si la balle est "proche" (devant la poubelle ou en main), on la dessine APRÈS
+    if dechet['echelle'] >= seuil_fond_poubelle:
+        taille = max(int(30 * dechet['echelle']), 4)
+        pygame.draw.circle(fenetre, (100, 255, 100), (int(dechet['x']), int(dechet['y'])), taille)
+
+        # On dessine l'élastique seulement si on gratte la balle devant
+        if is_dragging:
+            pygame.draw.line(fenetre, (255, 255, 255), POINT_ORIGINE, (int(dechet['x']), int(dechet['y'])), 2)
 
     if is_dragging:
         # Ligne d'élastique
@@ -160,10 +177,6 @@ while continuer:
         dx_v = POINT_ORIGINE[0] - dechet['x']
         dy_v = POINT_ORIGINE[1] - dechet['y']
         dessiner_visee_pointillee(fenetre, (255, 255, 255), POINT_ORIGINE, dx_v * 12, dy_v * 12)
-
-    # Dessin du déchet
-    taille = max(int(30 * dechet['echelle']), 4)
-    pygame.draw.circle(fenetre, (100, 255, 100), (int(dechet['x']), int(dechet['y'])), taille)
 
     pygame.display.flip()
 
