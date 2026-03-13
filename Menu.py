@@ -1,22 +1,21 @@
 import pygame
 import pygame as pg
-from fonction_predef import Bouton_E
 
-bk = pg.image.load("Images/menu_.jpg")
 Play = pg.image.load("Images/Play.png")
 running = True
 
 class Game:
     def __init__(self):
-        pg.init()
         self.screen = pg.display.set_mode((0, 0))
         pg.display.set_caption("Dunk the Junk")
         self.running = True
         self.play = Play
 
     def run(self):
-        self.play = Bouton(self.play, 100, 100, 249, 81)
+        self.play = Bouton(self.play, 1000, 100, 249, 81)
         pg.display.flip()
+        bk = pg.image.load("Images/DTK.jpg")
+        bk = pg.transform.scale(bk, self.screen.get_size())
         while self.running:
             self.screen.blit(bk, (0, 0))
             self.play.draw()
@@ -36,14 +35,19 @@ class Bouton(Game):
         super().__init__()
         self.img = img
         self.rect = pg.Rect(x, y, width, height)
+        self.pos = (x - 10, y -10)
 
     def draw(self):
         souris_pos = pg.mouse.get_pos()
         self.screen.blit(self.img, (self.rect.x, self.rect.y))
         if self.rect.collidepoint(souris_pos):
             self.img = pg.transform.scale(self.img, (self.rect.width + 20, self.rect.height + 20))
+            self.rect.x = self.pos[0]
+            self.rect.y = self.pos[1]
         else:
             self.img = pg.transform.scale(self.img, (self.rect.width , self.rect.height))
+            self.rect.x = self.pos[0] + 10
+            self.rect.y = self.pos[1] + 10
 
     def click(self, event):
         if event.type == pg.MOUSEBUTTONDOWN:
@@ -79,7 +83,5 @@ class Demo(Game):
     def run(self):
         self.curr.draw()
 #if __name__ == '__main__':
-    demo = Demo()
-    demo.run()
 
 pg.quit()
