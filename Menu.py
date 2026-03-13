@@ -2,6 +2,7 @@ import pygame
 import pygame as pg
 
 bk = pg.image.load("Images/menu_.jpg")
+Play = pg.image.load("Images/Play.png")
 running = True
 
 class Game:
@@ -10,10 +11,10 @@ class Game:
         self.screen = pg.display.set_mode((0, 0))
         pg.display.set_caption("Dunk the Junk")
         self.running = True
-        self.play = pg.image.load("Images/menu.jpg")
+        self.play = Play
 
     def run(self):
-        self.play = Bouton(self.play, 100, 100, 1000, 1000)
+        self.play = Bouton(self.play, 100, 100, 100, 100)
         pg.display.flip()
         while self.running:
             self.screen.blit(bk, (0, 0))
