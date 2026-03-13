@@ -4,9 +4,8 @@
     <option name="autoReloadType" value="SELECTIVE" />
   </component>
   <component name="ChangeListManager">
-    <list default="true" id="f67a52b9-0716-4ace-b47b-674ee3c9323a" name="Changes" comment="modif">
+    <list default="true" id="f67a52b9-0716-4ace-b47b-674ee3c9323a" name="Changes" comment="modif  update trajectoire">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/Trajectoires.py" beforeDir="false" afterPath="$PROJECT_DIR$/Trajectoires.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -32,8 +31,8 @@
 }</component>
   <component name="GithubPullRequestsUISettings">{
   &quot;selectedUrlAndAccountId&quot;: {
-    &quot;url&quot;: &quot;https://github.com/NicolasAlb22/Dunk-The-Junk-Project&quot;,
-    &quot;accountId&quot;: &quot;3f405f67-b79a-4c78-b52b-5b4fab0d4973&quot;
+    &quot;url&quot;: &quot;https://github.com/NicolasAlb22/Dunk-The-Junk-Project.git&quot;,
+    &quot;accountId&quot;: &quot;69601a53-0614-44ab-90cc-5d9e887f2b81&quot;
   }
 }</component>
   <component name="ProjectColorInfo">{
@@ -44,25 +43,28 @@
     <option name="hideEmptyMiddlePackages" value="true" />
     <option name="showLibraryContents" value="true" />
   </component>
-  <component name="PropertiesComponent"><![CDATA[{
-  "keyToString": {
-    "Python.Background.executor": "Run",
-    "Python.Trajectoires.executor": "Run",
-    "RunOnceActivity.ShowReadmeOnStart": "true",
-    "RunOnceActivity.git.unshallow": "true",
-    "git-widget-placeholder": "main",
-    "last_opened_file_path": "C:/Users/charl/OneDrive/Documents/PycharmProjects/Dunk-The-Junk-Project",
-    "node.js.detected.package.eslint": "true",
-    "node.js.detected.package.tslint": "true",
-    "node.js.selected.package.eslint": "(autodetect)",
-    "node.js.selected.package.tslint": "(autodetect)",
-    "nodejs_package_manager_path": "npm",
-    "vue.rearranger.settings.migration": "true"
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;Python.Background.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Menu.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Projectiles.executor&quot;: &quot;Run&quot;,
+    &quot;Python.Trajectoires.executor&quot;: &quot;Run&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;main&quot;,
+    &quot;last_opened_file_path&quot;: &quot;C:/Users/charl/OneDrive/Documents/PycharmProjects/Dunk-The-Junk-Project&quot;,
+    &quot;node.js.detected.package.eslint&quot;: &quot;true&quot;,
+    &quot;node.js.detected.package.tslint&quot;: &quot;true&quot;,
+    &quot;node.js.selected.package.eslint&quot;: &quot;(autodetect)&quot;,
+    &quot;node.js.selected.package.tslint&quot;: &quot;(autodetect)&quot;,
+    &quot;nodejs_package_manager_path&quot;: &quot;npm&quot;,
+    &quot;vue.rearranger.settings.migration&quot;: &quot;true&quot;
   }
-}]]></component>
+}</component>
   <component name="SharedIndexes">
     <attachedChunks>
       <set>
+        <option value="bundled-js-predefined-d6986cc7102b-3aa1da707db6-JavaScript-PY-252.27397.106" />
         <option value="bundled-python-sdk-4e2b1448bda8-9a97661f3031-com.jetbrains.pycharm.pro.sharedIndexes.bundled-PY-252.27397.106" />
       </set>
     </attachedChunks>
@@ -76,6 +78,14 @@
       <option name="presentableId" value="Default" />
       <updated>1769437196435</updated>
       <workItem from="1769437198239" duration="1358000" />
+      <workItem from="1770814571718" duration="346000" />
+      <workItem from="1770908156640" duration="48000" />
+      <workItem from="1770908279183" duration="878000" />
+      <workItem from="1771186640626" duration="1530000" />
+      <workItem from="1771233362223" duration="6187000" />
+      <workItem from="1773354880851" duration="1723000" />
+      <workItem from="1773386388909" duration="4102000" />
+      <workItem from="1773394872482" duration="318000" />
     </task>
     <task id="LOCAL-00001" summary="modif">
       <option name="closed" value="true" />
@@ -93,7 +103,39 @@
       <option name="project" value="LOCAL" />
       <updated>1769528435047</updated>
     </task>
-    <option name="localTasksCounter" value="3" />
+    <task id="LOCAL-00003" summary="modif trajectoire">
+      <option name="closed" value="true" />
+      <created>1770738376832</created>
+      <option name="number" value="00003" />
+      <option name="presentableId" value="LOCAL-00003" />
+      <option name="project" value="LOCAL" />
+      <updated>1770738376832</updated>
+    </task>
+    <task id="LOCAL-00004" summary="modif  update trajectoire">
+      <option name="closed" value="true" />
+      <created>1771188169810</created>
+      <option name="number" value="00004" />
+      <option name="presentableId" value="LOCAL-00004" />
+      <option name="project" value="LOCAL" />
+      <updated>1771188169810</updated>
+    </task>
+    <task id="LOCAL-00005" summary="modif  update trajectoire">
+      <option name="closed" value="true" />
+      <created>1771240257506</created>
+      <option name="number" value="00005" />
+      <option name="presentableId" value="LOCAL-00005" />
+      <option name="project" value="LOCAL" />
+      <updated>1771240257506</updated>
+    </task>
+    <task id="LOCAL-00006" summary="modif  update trajectoire">
+      <option name="closed" value="true" />
+      <created>1773395117696</created>
+      <option name="number" value="00006" />
+      <option name="presentableId" value="LOCAL-00006" />
+      <option name="project" value="LOCAL" />
+      <updated>1773395117696</updated>
+    </task>
+    <option name="localTasksCounter" value="7" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -112,9 +154,13 @@
   </component>
   <component name="VcsManagerConfiguration">
     <MESSAGE value="modif" />
-    <option name="LAST_COMMIT_MESSAGE" value="modif" />
+    <MESSAGE value="modif trajectoire" />
+    <MESSAGE value="modif  update trajectoire" />
+    <option name="LAST_COMMIT_MESSAGE" value="modif  update trajectoire" />
   </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/Dunk_The_Junk_Project$Trajectoires.coverage" NAME="Trajectoires Coverage Results" MODIFIED="1770738050743" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Dunk_The_Junk_Project$Trajectoires.coverage" NAME="Trajectoires Coverage Results" MODIFIED="1773392458145" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Dunk_The_Junk_Project$Projectiles.coverage" NAME="Projectiles Coverage Results" MODIFIED="1771187890848" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Dunk_The_Junk_Project$Menu.coverage" NAME="Menu Coverage Results" MODIFIED="1771187895236" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
