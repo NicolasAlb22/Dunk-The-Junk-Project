@@ -92,7 +92,7 @@ class Information:
         texte = police.render(f" {'> +10% de revenu de ces déchets'}", 1, (255, 255, 255))
         screen.blit(texte, [250, 360])
 
-class Bouton_E:
+class Bouton:
     def __init__(self, screen, image, nom: str, pos: tuple, larg: int, long: int):
         self.screen = screen
         self.nom = nom
@@ -129,3 +129,5 @@ class Bouton_E:
             self.dessus = False
             self.couleur = (0, 255, 0)
         return self.dessus
+
+jeu()

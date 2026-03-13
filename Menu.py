@@ -1,5 +1,6 @@
 import pygame
 import pygame as pg
+from fonction_predef import Bouton_E
 
 bk = pg.image.load("Images/menu_.jpg")
 Play = pg.image.load("Images/Play.png")
@@ -40,7 +41,9 @@ class Bouton(Game):
         souris_pos = pg.mouse.get_pos()
         self.screen.blit(self.img, (self.rect.x, self.rect.y))
         if self.rect.collidepoint(souris_pos):
-            self.img = pg.transform.scale2x(self.img)
+            self.img = pg.transform.scale(self.img, (self.rect.width + 20, self.rect.height + 20))
+        else:
+            self.img = pg.transform.scale(self.img, (self.rect.width , self.rect.height))
 
     def click(self, event):
         if event.type == pg.MOUSEBUTTONDOWN:
