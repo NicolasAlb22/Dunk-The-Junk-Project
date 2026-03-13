@@ -14,7 +14,7 @@ class Game:
         self.play = Play
 
     def run(self):
-        self.play = Bouton(self.play, 100, 100, 100, 100)
+        self.play = Bouton(self.play, 100, 100, 249, 81)
         pg.display.flip()
         while self.running:
             self.screen.blit(bk, (0, 0))
@@ -40,7 +40,7 @@ class Bouton(Game):
         souris_pos = pg.mouse.get_pos()
         self.screen.blit(self.img, (self.rect.x, self.rect.y))
         if self.rect.collidepoint(souris_pos):
-            pg.draw.rect(self.screen, (255, 255, 255), self.rect, 2)
+            self.img = pg.transform.scale2x(self.img)
 
     def click(self, event):
         if event.type == pg.MOUSEBUTTONDOWN:
