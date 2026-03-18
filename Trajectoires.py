@@ -1,4 +1,4 @@
- import pygame
+import pygame
 from pygame.locals import *
 import math
 
@@ -7,7 +7,7 @@ pygame.init()
 horloge = pygame.time.Clock()
 fps = 60
 # Mode plein écran pour une meilleure immersion
-fenetre = pygame.display.set_mode((0, 0), pygame.FULLSCREEN)
+fenetre = pygame.display.set_mode((1920, 1080), pygame.FULLSCREEN)
 largeur, hauteur = fenetre.get_size()
 pygame.display.set_caption("Lancer de Déchet : Physique et Tension")
 
