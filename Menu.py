@@ -14,7 +14,7 @@ class Game:
     def run(self):
         self.play = Bouton(self.play, 1000, 100, 249, 81)
         pg.display.flip()
-        bk = pg.image.load("Images/DTK.jpg")
+        bk = pg.image.load("Images/Menu.dtk.jpeg")
         bk = pg.transform.scale(bk, self.screen.get_size())
         while self.running:
             self.screen.blit(bk, (0, 0))
