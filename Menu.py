@@ -3,6 +3,8 @@ import pygame as pg
 
 Play = pg.image.load("Images/play.png")
 Play = pg.transform.scale(Play, (306, 204))
+Shop = pg.image.load("Images/boutique.png")
+Shop = pg.transform.scale(Shop, (306, 204))
 
 class Game:
     def __init__(self):
@@ -10,16 +12,19 @@ class Game:
         pg.display.set_caption("Dunk the Junk")
         self.running = True
         self.play = Play
+        self.shop = Shop
         self.place = pg.Rect(self.screen.get_rect())
 
     def run(self):
         self.play = Bouton(self.play, self.place.center, 306, 204)
+        self.shop = Bouton(self.shop, (self.place.center[0],self.place.center[1] + 100), 306, 204)
         pg.display.flip()
         bk = pg.image.load("Images/Menu.dtk.jpeg")
         bk = pg.transform.scale(bk, self.screen.get_size())
         while self.running:
             self.screen.blit(bk, (0, 0))
             self.play.draw()
+            self.shop.draw()
             pg.display.flip()
             for event in pg.event.get():
                 if self.play.click(event):
@@ -36,13 +41,14 @@ class Bouton(Game):
         super().__init__()
         self.img1 = img
         self.img2 = img
-        self.rect = pg.Rect(pos[0] - 153, pos[1]- 204, width, height)
+        self.rect = pg.Rect(pos[0] , pos[1] + 200, width , height - 150)
         self.pos = (pos[0] - 163, pos[1] -214)
-        self.imgg = pg.transform.scale(self.img1, (self.rect.width + 30, self.rect.height + 20))
+        self.imgg = pg.transform.scale(self.img1, (width + 30, height + 20))
 
     def draw(self):
         souris_pos = pg.mouse.get_pos()
         self.screen.blit(self.img1, (self.rect.x, self.rect.y))
+        pg.draw.rect(self.screen, (255,0,0), self.rect)
         if self.rect.collidepoint(souris_pos):
             self.img1 = self.imgg
             self.rect.x = self.pos[0]
