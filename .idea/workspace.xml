@@ -6,6 +6,7 @@
   <component name="ChangeListManager">
     <list default="true" id="f67a52b9-0716-4ace-b47b-674ee3c9323a" name="Changes" comment="modif  update trajectoire">
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/Trajectoires.py" beforeDir="false" afterPath="$PROJECT_DIR$/Trajectoires.py" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -85,7 +86,9 @@
       <workItem from="1771233362223" duration="6187000" />
       <workItem from="1773354880851" duration="1723000" />
       <workItem from="1773386388909" duration="4102000" />
-      <workItem from="1773394872482" duration="318000" />
+      <workItem from="1773394872482" duration="469000" />
+      <workItem from="1773395369321" duration="2106000" />
+      <workItem from="1775652495013" duration="3306000" />
     </task>
     <task id="LOCAL-00001" summary="modif">
       <option name="closed" value="true" />
@@ -135,7 +138,15 @@
       <option name="project" value="LOCAL" />
       <updated>1773395117696</updated>
     </task>
-    <option name="localTasksCounter" value="7" />
+    <task id="LOCAL-00007" summary="modif  update trajectoire">
+      <option name="closed" value="true" />
+      <created>1773395246412</created>
+      <option name="number" value="00007" />
+      <option name="presentableId" value="LOCAL-00007" />
+      <option name="project" value="LOCAL" />
+      <updated>1773395246412</updated>
+    </task>
+    <option name="localTasksCounter" value="8" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">
@@ -158,9 +169,20 @@
     <MESSAGE value="modif  update trajectoire" />
     <option name="LAST_COMMIT_MESSAGE" value="modif  update trajectoire" />
   </component>
+  <component name="XDebuggerManager">
+    <breakpoint-manager>
+      <breakpoints>
+        <line-breakpoint enabled="true" suspend="THREAD" type="python-line">
+          <url>file://$PROJECT_DIR$/Trajectoires.py</url>
+          <line>12</line>
+          <option name="timeStamp" value="2" />
+        </line-breakpoint>
+      </breakpoints>
+    </breakpoint-manager>
+  </component>
   <component name="com.intellij.coverage.CoverageDataManagerImpl">
-    <SUITE FILE_PATH="coverage/Dunk_The_Junk_Project$Trajectoires.coverage" NAME="Trajectoires Coverage Results" MODIFIED="1773392458145" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Dunk_The_Junk_Project$Trajectoires.coverage" NAME="Trajectoires Coverage Results" MODIFIED="1775655810282" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
     <SUITE FILE_PATH="coverage/Dunk_The_Junk_Project$Projectiles.coverage" NAME="Projectiles Coverage Results" MODIFIED="1771187890848" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
-    <SUITE FILE_PATH="coverage/Dunk_The_Junk_Project$Menu.coverage" NAME="Menu Coverage Results" MODIFIED="1771187895236" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
+    <SUITE FILE_PATH="coverage/Dunk_The_Junk_Project$Menu.coverage" NAME="Menu Coverage Results" MODIFIED="1773396128351" SOURCE_PROVIDER="com.intellij.coverage.DefaultCoverageFileProvider" RUNNER="coverage.py" COVERAGE_BY_TEST_ENABLED="false" COVERAGE_TRACING_ENABLED="false" WORKING_DIRECTORY="$PROJECT_DIR$" />
   </component>
 </project>
