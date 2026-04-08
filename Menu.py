@@ -41,22 +41,27 @@ class Bouton(Game):
         super().__init__()
         self.img1 = img
         self.img2 = img
-        self.rect = pg.Rect(pos[0] , pos[1] + 200, width , height - 150)
-        self.pos = (pos[0] - 163, pos[1] -214)
+        self.pos = (pos[0] - 163, pos[1] - 180)
+        self.rect1 = pg.Rect(self.pos[0] , self.pos[1] + 200, width , height - 150)
+        self.rect2 = pg.Rect(self.pos[0] , self.pos[1] + 200, width , height - 150)
+        self.rectt = pg.Rect(self.pos[0] , self.pos[1] + 220, width , height - 130)
         self.imgg = pg.transform.scale(self.img1, (width + 30, height + 20))
+
 
     def draw(self):
         souris_pos = pg.mouse.get_pos()
-        self.screen.blit(self.img1, (self.rect.x, self.rect.y))
-        pg.draw.rect(self.screen, (255,0,0), self.rect)
-        if self.rect.collidepoint(souris_pos):
+        self.screen.blit(self.img1, (self.rect1.x, self.rect1.y - 70))
+        if self.rect1.collidepoint(souris_pos):
             self.img1 = self.imgg
-            self.rect.x = self.pos[0]
-            self.rect.y = self.pos[1]
+            self.rect1.x = self.rectt.x
+            self.rect1.y = self.rectt.y
+            self.rect1.height = self.rectt.height
         else:
             self.img1 = self.img2
-            self.rect.x = self.pos[0]+10
-            self.rect.y = self.pos[1]+10
+            self.rect1.x = self.rect2.x
+            self.rect1.y = self.rect2.y
+            self.rect1.height = self.rect2.height
+        #pg.draw.rect(self.screen, (255, 0, 0), self.rect1)
 
     def click(self, event):
         if event.type == pg.MOUSEBUTTONDOWN:
@@ -94,3 +99,5 @@ class Demo(Game):
 #if __name__ == '__main__':
 
 pg.quit()
+
+
