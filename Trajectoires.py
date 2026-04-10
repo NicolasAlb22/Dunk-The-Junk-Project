@@ -4,20 +4,15 @@ import math
 
 # --- INITIALISATION ---
 pygame.init()
-horloge = pygame.time.Clock()
-fps = 60
-fenetre = pygame.display.set_mode((1920, 1080), pygame.FULLSCREEN)
-largeur, hauteur = fenetre.get_size()
-
 # --- PARAMÈTRES ---
-POINT_ORIGINE = (largeur // 2, hauteur - 200)
+T_ecran = (1920, 1080)
 
 dechet = {
-    'x': POINT_ORIGINE[0], 'y': POINT_ORIGINE[1],
+    'x': 0, 'y': 0,
     'vx': 0, 'vy': 0, 'distance': 0, 'echelle': 1.0, 'en_vol': False
 }
 
-is_dragging = False
+# is_dragging = False
 def coefres (T_ecran : tuple, resact : tuple, score : bool) :
     return pygame.Rect((resact[0]/800)*T_ecran[0], (resact[1]/600)*T_ecran[1], (resact[2]/800)*T_ecran[0], (resact[3]*T_ecran[1]/(600*(3* score+1))))
 
@@ -26,12 +21,13 @@ def coefres (T_ecran : tuple, resact : tuple, score : bool) :
 # Ajoute ici tous les objets de l'image de Nicola
 
 zones_interactives = [
-    {"nom": "poubelle_verte", "rect": coefres(( 1920,1080),(380, 420, 80, 120),False), "prof": 0.50, "score": False},#(abscisse,ordonée,longeur,largeur)
-    {"nom": "poubelle_jaune", "rect": coefres(( 1920,1080),(200, 396, 69, 100),False), "prof": 0.45, "score": False},
-    {"nom": "tele_mousse",    "rect": coefres(( 1920,1080),(550, 391, 66, 70),False) , "prof": 0.35, "score": False}, # Obstacle derrière
-    {"nom": "rouge",    "rect": coefres(( 1920,1080),(100, 500, 120, 70),False) , "prof": 0.35, "score": False}
+    {"nom": "poubelle_verte", "rect": coefres(T_ecran,(380, 420, 80, 120),False), "prof": 0.50, "score": False},#(abscisse,ordonée,longeur,largeur)
+    {"nom": "poubelle_jaune", "rect": coefres(T_ecran,(200, 396, 69, 100),False), "prof": 0.45, "score": False},
+    {"nom": "tele_mousse",    "rect": coefres(T_ecran,(550, 391, 66, 70),False) , "prof": 0.35, "score": False}, # Obstacle derrière
+    {"nom": "rouge",    "rect": coefres(T_ecran,(100, 500, 120, 70),False) , "prof": 0.35, "score": False}
 ]
-plan=[[zones_interactives[0], zones_interactives[3]],[zones_interactives[1], zones_interactives[2]], []]
+plan=[[zones_interactives[0], ],[zones_interactives[1], zones_interactives[2]], [zones_interactives[3]]]
+# plan1=
 
 # --- FONCTIONS ---
 
@@ -47,14 +43,14 @@ def dessiner_visee_pointillee(surface, couleur, origine, vx_init, vy_init):
         temp_y += temp_vy * dt_sim
         pygame.draw.circle(surface, couleur, (int(temp_x), int(temp_y)), 3)
 
-def reset_balle(obj):
+def reset_balle(obj, POINT_ORIGINE):
     obj['en_vol'] = False
     obj['x'], obj['y'] = POINT_ORIGINE
     obj['vx'], obj['vy'] = 0, 0
     obj['distance'], obj['echelle'] = 0, 1.0
     return obj
 
-def actualiser_physique(obj, dt, h_limite):
+def actualiser_physique(obj, dt, h_limite, POINT_ORIGINE):
     if obj['en_vol']:
         g, k = 800, 0.0012
         obj['vx'] -= (k * obj['vx'] * abs(obj['vx'])) * dt
@@ -65,7 +61,7 @@ def actualiser_physique(obj, dt, h_limite):
         obj['distance'] += 2.5 * dt
         obj['echelle'] = 1.0 / (1.0 + obj['distance'] * 0.4)
         if (obj['y'] > h_limite + 100 and obj['vy'] > 0) or obj['echelle'] < 0.15:
-            return reset_balle(obj)
+            return reset_balle(obj, POINT_ORIGINE)
     return obj
 
 
@@ -85,91 +81,102 @@ def verifier_tous_les_impacts(obj_balle, liste_des_objets):
 
 
 # --- BOUCLE PRINCIPALE ---
-continuer = True
-while continuer:
-    dt = horloge.tick(fps) / 1000.0
-    mouse_pos = pygame.mouse.get_pos()
+def lancer(T_ecran, dechet, plan):
+    is_dragging = False
+    fenetre = pygame.display.set_mode(T_ecran, pygame.FULLSCREEN)
+    largeur, hauteur = fenetre.get_size()
+    POINT_ORIGINE = (largeur // 2, hauteur - 200)
+    dechet['x'] = POINT_ORIGINE[0]
+    dechet['y'] = POINT_ORIGINE[1]
+    horloge = pygame.time.Clock()
+    fps = 60
+    img = pygame.image.load("Images/mapLevel1.png").convert()
+    img = pygame.transform.scale(img, T_ecran)
+    while True:
+        fenetre.blit(img, [0, 0])
+        dt = horloge.tick(fps) / 1000.0
+        mouse_pos = pygame.mouse.get_pos()
 
-    for event in pygame.event.get():
-        if event.type == QUIT or (event.type == KEYDOWN and event.key == K_ESCAPE):
-            continuer = False
-        if event.type == MOUSEBUTTONDOWN:
-            if not dechet['en_vol'] and math.hypot(event.pos[0] - dechet['x'], event.pos[1] - dechet['y']) < 60:
-                is_dragging = True
-        if event.type == MOUSEBUTTONUP and is_dragging:
-            is_dragging = False
-            dx_tens, dy_tens = dechet['x'] - POINT_ORIGINE[0], dechet['y'] - POINT_ORIGINE[1]
-            if math.hypot(dx_tens, dy_tens) > 20:
-                puissance = 18
-                dechet['vx'], dechet['vy'], dechet['en_vol'] = -dx_tens * puissance, -dy_tens * puissance, True
-                print(dy_tens)
-                if dy_tens <=65:
-                    lst=plan[0]
-                elif dy_tens <=110:
-                    lst=plan[1]
+        for event in pygame.event.get():
+            if event.type == QUIT or (event.type == KEYDOWN and event.key == K_ESCAPE):
+                pygame.quit()
+            if event.type == MOUSEBUTTONDOWN:
+                if not dechet['en_vol'] and math.hypot(event.pos[0] - dechet['x'], event.pos[1] - dechet['y']) < 60:
+                    is_dragging = True
+            if event.type == MOUSEBUTTONUP and is_dragging:
+                is_dragging = False
+                dx_tens, dy_tens = dechet['x'] - POINT_ORIGINE[0], dechet['y'] - POINT_ORIGINE[1]
+                if math.hypot(dx_tens, dy_tens) > 20:
+                    puissance = 18
+                    dechet['vx'], dechet['vy'], dechet['en_vol'] = -dx_tens * puissance, -dy_tens * puissance, True
+                    print(dy_tens)
+                    if dy_tens <=65:
+                        lst=plan[0]
+                    elif dy_tens <=110:
+                        lst=plan[1]
+                    else:
+                        lst=plan[2]
+
+                else: dechet = reset_balle(dechet, POINT_ORIGINE)
+
+        if is_dragging:
+            dx_m, dy_m = mouse_pos[0] - POINT_ORIGINE[0], mouse_pos[1] - POINT_ORIGINE[1]
+            dist_souris = math.hypot(dx_m, dy_m)
+            if dist_souris > 0:
+                tension_max, dist_visuelle = 160, math.sqrt(dist_souris) * 12
+                dist_visuelle = min(dist_visuelle, tension_max)
+                angle = math.atan2(dy_m, dx_m)
+                dechet['x'] = POINT_ORIGINE[0] + math.cos(angle) * dist_visuelle
+                dechet['y'] = POINT_ORIGINE[1] + math.sin(angle) * dist_visuelle
+
+        dechet = actualiser_physique(dechet, dt, hauteur, POINT_ORIGINE)
+
+
+        # --- LOGIQUE D'IMPACT ---
+        if dechet['en_vol']:
+            impact = verifier_tous_les_impacts(dechet, lst)
+
+            if impact:
+                if impact['score']  and dechet['vy'] > 0:
+                    dechet = reset_balle(dechet)
                 else:
-                    lst=plan[2]
+                # --- REBOND FLUIDE ---
+                # On inverse la vitesse verticale avec un amorti (0.6)
+                    dechet['vy'] = -abs(dechet['vy']) * 0.6
 
-            else: dechet = reset_balle(dechet)
+                # On ajoute un petit "boost" vers le haut pour compenser la gravité
+                # et éviter que la balle ne retombe immédiatement dans le carré
+                    dechet['vy'] -= 150
 
-    if is_dragging:
-        dx_m, dy_m = mouse_pos[0] - POINT_ORIGINE[0], mouse_pos[1] - POINT_ORIGINE[1]
-        dist_souris = math.hypot(dx_m, dy_m)
-        if dist_souris > 0:
-            tension_max, dist_visuelle = 160, math.sqrt(dist_souris) * 12
-            dist_visuelle = min(dist_visuelle, tension_max)
-            angle = math.atan2(dy_m, dx_m)
-            dechet['x'] = POINT_ORIGINE[0] + math.cos(angle) * dist_visuelle
-            dechet['y'] = POINT_ORIGINE[1] + math.sin(angle) * dist_visuelle
+                # Rebond latéral basé sur la position d'impact (plus fluide)
+                    centre_objet = impact['rect'].centerx
+                    ecart = dechet['x'] - centre_objet
+                    dechet['vx'] += ecart * 2  # La balle part vers l'extérieur du centre
 
-    dechet = actualiser_physique(dechet, dt, hauteur)
+                # Correction de position pour éviter le "collage"
+                # On la place juste au-dessus du bord de l'obstacle
+                    dechet['y'] = impact['rect'].top-30
 
+                # On réduit un peu la distance pour l'effet 3D
+                    dechet['distance'] = max(0, dechet['distance'] - 0.2)
 
-    # --- LOGIQUE D'IMPACT ---
-    if dechet['en_vol']:
-        impact = verifier_tous_les_impacts(dechet, lst)
+                print(f"Rebond fluide sur {impact['nom']}")
+        # --- DESSIN ---
+        # fenetre.fill((50, 80, 120)) # Remplace par ton image de fond : fenetre.blit(image_fond, (0,0))
 
-        if impact:
-            if impact['score']  and dechet['vy'] > 0:
-                dechet = reset_balle(dechet)
-            else:
-            # --- REBOND FLUIDE ---
-            # On inverse la vitesse verticale avec un amorti (0.6)
-                dechet['vy'] = -abs(dechet['vy']) * 0.6
+        # Dessin des hitboxes (pour t'aider à caler, à enlever à la fin)
+        for z in zones_interactives:
+            couleur_box = (0, 255, 0) if z['score'] else (255, 0, 0)
+            pygame.draw.rect(fenetre, couleur_box, z['rect'], 2)
 
-            # On ajoute un petit "boost" vers le haut pour compenser la gravité
-            # et éviter que la balle ne retombe immédiatement dans le carré
-                dechet['vy'] -= 150
+        # Dessin de la balle avec gestion simple de profondeur
+        taille = max(int(30 * dechet['echelle']), 4)
+        pygame.draw.circle(fenetre, (100, 255, 100), (int(dechet['x']), int(dechet['y'])), taille)
 
-            # Rebond latéral basé sur la position d'impact (plus fluide)
-                centre_objet = impact['rect'].centerx
-                ecart = dechet['x'] - centre_objet
-                dechet['vx'] += ecart * 2  # La balle part vers l'extérieur du centre
+        if is_dragging:
+            pygame.draw.line(fenetre, (255, 255, 255), POINT_ORIGINE, (int(dechet['x']), int(dechet['y'])), 2)
+            dessiner_visee_pointillee(fenetre, (255, 255, 255), POINT_ORIGINE, (POINT_ORIGINE[0]-dechet['x'])*16, (POINT_ORIGINE[1]-dechet['y'])*16)
 
-            # Correction de position pour éviter le "collage"
-            # On la place juste au-dessus du bord de l'obstacle
-                dechet['y'] = impact['rect'].top-30
+        pygame.display.flip()
 
-            # On réduit un peu la distance pour l'effet 3D
-                dechet['distance'] = max(0, dechet['distance'] - 0.2)
-
-            print(f"Rebond fluide sur {impact['nom']}")
-    # --- DESSIN ---
-    fenetre.fill((50, 80, 120)) # Remplace par ton image de fond : fenetre.blit(image_fond, (0,0))
-
-    # Dessin des hitboxes (pour t'aider à caler, à enlever à la fin)
-    for z in zones_interactives:
-        couleur_box = (0, 255, 0) if z['score'] else (255, 0, 0)
-        pygame.draw.rect(fenetre, couleur_box, z['rect'], 2)
-
-    # Dessin de la balle avec gestion simple de profondeur
-    taille = max(int(30 * dechet['echelle']), 4)
-    pygame.draw.circle(fenetre, (100, 255, 100), (int(dechet['x']), int(dechet['y'])), taille)
-
-    if is_dragging:
-        pygame.draw.line(fenetre, (255, 255, 255), POINT_ORIGINE, (int(dechet['x']), int(dechet['y'])), 2)
-        dessiner_visee_pointillee(fenetre, (255, 255, 255), POINT_ORIGINE, (POINT_ORIGINE[0]-dechet['x'])*16, (POINT_ORIGINE[1]-dechet['y'])*16)
-
-    pygame.display.flip()
-
-pygame.quit()
+lancer(T_ecran, dechet, plan)
