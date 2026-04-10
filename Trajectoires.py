@@ -29,18 +29,18 @@ z1 = [
     {"nom": "cube_bleu",    "rect": coefres(T_ecran,(0, 210, 80, 130),False) , "prof": 0.75, "score": False},
     {"nom": "cube_gris",    "rect": coefres(T_ecran,(0, 340, 140, 260),False) , "prof": 0.75, "score": False},
     {"nom": "objet_marron",    "rect": coefres(T_ecran,(633, 402, 170, 50) , False) , "prof": 0.75, "score": False},
+    {"nom": "sol1", "rect": coefres(T_ecran,(0, 500, T_ecran[0], 100),False), "prof": 0.75, "score": False}
 ]
-plan1 = [[z1[0], z1[4], z1[5]], [z1[1], z1[2]], [z1[3],z1[6]]]
-# Dictionnaire des sols (Valeurs Y à affiner selon tes tests)
-sols_par_planmap1 = {
-    0: 1040,  # Plan Loin (Poubelle Jaune / Télé / Cubes) -> Le sol est plus haut
-    1: 950,  # Plan Milieu (Poubelle Verte / Poubelle Noire)
-    2: 800 }  # Plan Proche (Le bas de l'écran, devant les sacs poubelles)
+plan1 = [[z1[0], z1[4], z1[5], z1[7]], [z1[1], z1[2]], [z1[3],z1[6]]]
 
-z2=[
-    {}
-]
 
+# z2=[
+#     {"nom": "poubelle_verte", "rect": coefres(T_ecran,(417, 400, 70, 100),True), "prof": 0.75, "score": True},
+#     {"nom": "poubelle_jaune", "rect": coefres(T_ecran,(206, 380, 60, 80),True), "prof": 0.75, "score": True},
+#     {"nom": "poubelle_noir", "rect": coefres(T_ecran,(560, 370, 50, 70),True), "prof": 0.75, "score": True},
+#     {"nom": "cube_bleu", "rect": coefres(T_ecran,(1, 202, 82, 130),False), "prof": 0.75, "score": True},
+# ]
+# plan2=[[z2[3]],[z2[0]],z2[1],z2[2]]
 
 # --- FONCTIONS ---
 
@@ -126,13 +126,10 @@ def lancer(T_ecran, dechet, plan):
                     print(dy_tens)
                     if dy_tens <=65:
                         lst=plan[0]
-                        index_plan_actuel = 0
                     elif dy_tens <=110:
                         lst=plan[1]
-                        index_plan_actuel = 1
                     else:
                         lst=plan[2]
-                        index_plan_actuel = 2
 
                 else: dechet = reset_balle(dechet, POINT_ORIGINE)
 
@@ -147,22 +144,6 @@ def lancer(T_ecran, dechet, plan):
                 dechet['y'] = POINT_ORIGINE[1] + math.sin(angle) * dist_visuelle
 
         dechet = actualiser_physique(dechet, dt, hauteur, POINT_ORIGINE)
-        if dechet['en_vol']:
-            niveau_sol = sols_par_plan[index_plan_actuel]
-
-            # Si la balle touche le sol de son plan
-            if dechet['y'] >= niveau_sol and dechet['vy'] > 0:
-                # On simule un petit impact
-                dechet['y'] = niveau_sol
-                dechet['vx'] = 0
-                dechet['vy'] = 0
-
-                # On affiche l'image une fraction de seconde pour marquer l'arrêt
-                pygame.display.flip()
-                pygame.time.delay(1200)  # 0.4 seconde de pause avant reset
-                dechet = reset_balle(dechet, POINT_ORIGINE)
-
-
         # --- LOGIQUE D'IMPACT ---
         if dechet['en_vol']:
             impact = verifier_tous_les_impacts(dechet, lst)
@@ -173,26 +154,30 @@ def lancer(T_ecran, dechet, plan):
                 else:
                     # --- REBOND FLUIDE ET PHSIQUE ---
 
-                    # 1. Calcul de l'angle d'éjection (Horizontal)
-                    centre_objet = impact['rect'].centerx
-                    ecart = dechet['x'] - centre_objet
-                    # On modifie la vitesse X progressivement au lieu de la fixer
-                    dechet['vx'] += ecart * 5  # Force latérale
+                    # # 1. Calcul de l'angle d'éjection (Horizontal)
+                    # centre_objet = impact['rect'].centerx
+                    # ecart = dechet['x'] - centre_objet
+                    # # On modifie la vitesse X progressivement au lieu de la fixer
+                    # dechet['vx'] += ecart * 5  # Force latérale
 
                     # 2. Rebond Vertical (Vertical)
                     # On inverse le VY seulement si la balle descend (évite les doubles rebonds)
-                    if dechet['vy'] > 0:
-                        dechet['vy'] = -dechet['vy'] * 0.6  # Garde 60% de l'élan
-                        dechet['vy'] -= 100  # Un petit "pop" vers le haut
+                    if dechet['y'] < impact['rect'].y:
+
+                        if dechet['vy'] > 0:
+                            dechet['vy'] = -dechet['vy'] * 0.6  # Garde 60% de l'élan
+                            dechet['vy'] -= 100  # Un petit "pop" vers le haut
+                    else:
+                        dechet['vx'] = -dechet['vx']
 
                     # 3. AU LIEU DE TÉLÉPORTER : On pousse juste la balle hors du rectangle
                     # pour qu'elle ne soit plus en collision à la frame suivante
-                    if dechet['y'] < impact['rect'].centery:
-                        while impact['rect'].collidepoint(dechet['x'], dechet['y']):
-                            dechet['y'] -= 1  # On remonte pixel par pixel jusqu'à sortir
-
-                    # 4. On ralentit un peu la prise de distance (effet d'impact)
-                    dechet['distance'] = max(0, dechet['distance'] - 0.1)
+                    # if dechet['y'] < impact['rect'].centery:
+                    #     while impact['rect'].collidepoint(dechet['x'], dechet['y']):
+                    #         dechet['y'] -= 1  # On remonte pixel par pixel jusqu'à sortir
+                    #
+                    # # 4. On ralentit un peu la prise de distance (effet d'impact)
+                    # dechet['distance'] = max(0, dechet['distance'] - 0.1)
 
                 print(f"Impact fluide sur {impact['nom']} | VX: {int(dechet['vx'])}")
         # --- DESSIN ---
