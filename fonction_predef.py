@@ -130,4 +130,19 @@ class Bouton:
             self.couleur = (0, 255, 0)
         return self.dessus
 
-jeu()
+def repere():
+    pygame.init()
+    screen = pygame.display.set_mode((800, 600))
+    img = pygame.image.load("Images/mapLevel1.png").convert()
+    img=pygame.transform.scale(img, (800, 600))
+    screen.blit(img, [0, 0])
+    while True:
+        for event in pygame.event.get():
+            if event.type == pygame.QUIT:
+                pygame.quit()
+            if event.type == pygame.MOUSEBUTTONDOWN:
+                print(pygame.mouse.get_pos())
+        pygame.display.flip()
+
+repere()
+
