@@ -32,10 +32,14 @@ z1 = [
 ]
 plan1 = [[z1[0], z1[4], z1[5]], [z1[1], z1[2]], [z1[3],z1[6]]]
 # Dictionnaire des sols (Valeurs Y à affiner selon tes tests)
-sols_par_plan = {
+sols_par_planmap1 = {
     0: 1040,  # Plan Loin (Poubelle Jaune / Télé / Cubes) -> Le sol est plus haut
     1: 950,  # Plan Milieu (Poubelle Verte / Poubelle Noire)
     2: 800 }  # Plan Proche (Le bas de l'écran, devant les sacs poubelles)
+
+z2=[
+    {}
+]
 
 
 # --- FONCTIONS ---
