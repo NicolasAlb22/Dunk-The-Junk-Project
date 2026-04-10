@@ -22,14 +22,20 @@ def coefres (T_ecran : tuple, resact : tuple, score : bool) :
 
 
 z1 = [
-    {"nom": "poubelle_jaune", "rect": coefres(T_ecran,(380, 420, 80, 120),True), "prof": 0.50, "score": True},#(abscisse,ordonée,longeur,largeur)
-    {"nom": "poubelle_verte", "rect": coefres(T_ecran,(200, 396, 69, 100),True), "prof": 0.45, "score": True},
-    {"nom": "poubelle_noire",    "rect": coefres(T_ecran,(550, 391, 66, 80),True) , "prof": 0.35, "score": True}, # Obstacle derrière
-    {"nom": "tele",    "rect": coefres(T_ecran,(365, 290, 70, 70),False) , "prof": 0.35, "score": False},
-    {"nom": "cube_bleu",    "rect": coefres(T_ecran,(0, 210, 80, 130),False) , "prof": 0.35, "score": False},
-    {"nom": "cube_gris",    "rect": coefres(T_ecran,(0, 340, 140, 260),False) , "prof": 0.35, "score": False}
+    {"nom": "poubelle_jaune", "rect": coefres(T_ecran,(390, 420, 50, 100),True), "prof": 0.75, "score": True},#(abscisse,ordonée,longeur,largeur)
+    {"nom": "poubelle_verte", "rect": coefres(T_ecran,(210, 396, 30, 80),True), "prof": 0.75, "score": True},
+    {"nom": "poubelle_noire",    "rect": coefres(T_ecran,(560, 391, 30, 60),True) , "prof": 0.75, "score": True}, # Obstacle derrière
+    {"nom": "tele",    "rect": coefres(T_ecran,(365, 290, 70, 70),False) , "prof": 0.75, "score": False},
+    {"nom": "cube_bleu",    "rect": coefres(T_ecran,(0, 210, 80, 130),False) , "prof": 0.75, "score": False},
+    {"nom": "cube_gris",    "rect": coefres(T_ecran,(0, 340, 140, 260),False) , "prof": 0.75, "score": False},
+    {"nom": "objet_marron",    "rect": coefres(T_ecran,(633, 402, 170, 50) , False) , "prof": 0.75, "score": False},
 ]
-plan1 = [[z1[0], z1[4], z1[5]], [z1[1], z1[2]], [z1[3]]]
+plan1 = [[z1[0], z1[4], z1[5]], [z1[1], z1[2]], [z1[3],z1[6]]]
+# Dictionnaire des sols (Valeurs Y à affiner selon tes tests)
+sols_par_plan = {
+    0: 1040,  # Plan Loin (Poubelle Jaune / Télé / Cubes) -> Le sol est plus haut
+    1: 950,  # Plan Milieu (Poubelle Verte / Poubelle Noire)
+    2: 800 }  # Plan Proche (Le bas de l'écran, devant les sacs poubelles)
 
 
 # --- FONCTIONS ---
@@ -62,7 +68,7 @@ def actualiser_physique(obj, dt, h_limite, POINT_ORIGINE):
         obj['x'] += obj['vx'] * dt
         obj['y'] += obj['vy'] * dt
         obj['distance'] += 2.5 * dt
-        obj['echelle'] = 1.0 / (1.0 + obj['distance'] * 0.4)
+        obj['echelle'] = 1.0 / (1.0 + obj['distance'] * 0.2)
         if (obj['y'] > h_limite + 100 and obj['vy'] > 0) or obj['echelle'] < 0.15:
             return reset_balle(obj, POINT_ORIGINE)
     return obj
@@ -95,6 +101,7 @@ def lancer(T_ecran, dechet, plan):
     fps = 60
     img = pygame.image.load("Images/mapLevel1.png").convert()
     img = pygame.transform.scale(img, T_ecran)
+    index_plan_actuel = 0
     while True:
         fenetre.blit(img, [0, 0])
         dt = horloge.tick(fps) / 1000.0
@@ -115,10 +122,13 @@ def lancer(T_ecran, dechet, plan):
                     print(dy_tens)
                     if dy_tens <=65:
                         lst=plan[0]
+                        index_plan_actuel = 0
                     elif dy_tens <=110:
                         lst=plan[1]
+                        index_plan_actuel = 1
                     else:
                         lst=plan[2]
+                        index_plan_actuel = 2
 
                 else: dechet = reset_balle(dechet, POINT_ORIGINE)
 
@@ -133,6 +143,20 @@ def lancer(T_ecran, dechet, plan):
                 dechet['y'] = POINT_ORIGINE[1] + math.sin(angle) * dist_visuelle
 
         dechet = actualiser_physique(dechet, dt, hauteur, POINT_ORIGINE)
+        if dechet['en_vol']:
+            niveau_sol = sols_par_plan[index_plan_actuel]
+
+            # Si la balle touche le sol de son plan
+            if dechet['y'] >= niveau_sol and dechet['vy'] > 0:
+                # On simule un petit impact
+                dechet['y'] = niveau_sol
+                dechet['vx'] = 0
+                dechet['vy'] = 0
+
+                # On affiche l'image une fraction de seconde pour marquer l'arrêt
+                pygame.display.flip()
+                pygame.time.delay(1200)  # 0.4 seconde de pause avant reset
+                dechet = reset_balle(dechet, POINT_ORIGINE)
 
 
         # --- LOGIQUE D'IMPACT ---
