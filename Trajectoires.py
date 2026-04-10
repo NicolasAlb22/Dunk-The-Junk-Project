@@ -164,30 +164,33 @@ def lancer(T_ecran, dechet, plan):
             impact = verifier_tous_les_impacts(dechet, lst)
 
             if impact:
-                if impact['score']  and dechet['vy'] > 0:
+                if impact['score'] and dechet['vy'] > 0:
                     dechet = reset_balle(dechet, POINT_ORIGINE)
                 else:
-                # --- REBOND FLUIDE ---
-                # On inverse la vitesse verticale avec un amorti (0.6)
-                    dechet['vy'] = -abs(dechet['vy']) * 0.6
+                    # --- REBOND FLUIDE ET PHSIQUE ---
 
-                # On ajoute un petit "boost" vers le haut pour compenser la gravité
-                # et éviter que la balle ne retombe immédiatement dans le carré
-                    dechet['vy'] -= 150
-
-                # Rebond latéral basé sur la position d'impact (plus fluide)
+                    # 1. Calcul de l'angle d'éjection (Horizontal)
                     centre_objet = impact['rect'].centerx
                     ecart = dechet['x'] - centre_objet
-                    dechet['vx'] += ecart * 2  # La balle part vers l'extérieur du centre
+                    # On modifie la vitesse X progressivement au lieu de la fixer
+                    dechet['vx'] += ecart * 5  # Force latérale
 
-                # Correction de position pour éviter le "collage"
-                # On la place juste au-dessus du bord de l'obstacle
-                    dechet['y'] = impact['rect'].top-30
+                    # 2. Rebond Vertical (Vertical)
+                    # On inverse le VY seulement si la balle descend (évite les doubles rebonds)
+                    if dechet['vy'] > 0:
+                        dechet['vy'] = -dechet['vy'] * 0.6  # Garde 60% de l'élan
+                        dechet['vy'] -= 100  # Un petit "pop" vers le haut
 
-                # On réduit un peu la distance pour l'effet 3D
-                    dechet['distance'] = max(0, dechet['distance'] - 0.2)
+                    # 3. AU LIEU DE TÉLÉPORTER : On pousse juste la balle hors du rectangle
+                    # pour qu'elle ne soit plus en collision à la frame suivante
+                    if dechet['y'] < impact['rect'].centery:
+                        while impact['rect'].collidepoint(dechet['x'], dechet['y']):
+                            dechet['y'] -= 1  # On remonte pixel par pixel jusqu'à sortir
 
-                print(f"Rebond fluide sur {impact['nom']}")
+                    # 4. On ralentit un peu la prise de distance (effet d'impact)
+                    dechet['distance'] = max(0, dechet['distance'] - 0.1)
+
+                print(f"Impact fluide sur {impact['nom']} | VX: {int(dechet['vx'])}")
         # --- DESSIN ---
         # fenetre.fill((50, 80, 120)) # Remplace par ton image de fond : fenetre.blit(image_fond, (0,0))
 
