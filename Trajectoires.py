@@ -18,14 +18,20 @@ dechet = {
 }
 
 is_dragging = False
+def coefres (T_ecran : tuple, resact : tuple, score : bool) :
+    return pygame.Rect((resact[0]/800)*T_ecran[0], (resact[1]/600)*T_ecran[1], (resact[2]/800)*T_ecran[0], (resact[3]*T_ecran[1]/(600*(3* score+1))))
+
 
 # --- DÉFINITION DES ZONES (Hitboxes) ---
 # Ajoute ici tous les objets de l'image de Nicola
+
 zones_interactives = [
-    {"nom": "poubelle_verte", "rect": pygame.Rect(495, 620, 160, 200), "prof": 0.50, "score": True},
-    {"nom": "poubelle_jaune", "rect": pygame.Rect(915, 660, 200, 250), "prof": 0.45, "score": True},
-    {"nom": "tele_mousse",    "rect": pygame.Rect(875, 475, 170, 150), "prof": 0.35, "score": False} # Obstacle derrière
+    {"nom": "poubelle_verte", "rect": coefres(( 1920,1080),(380, 420, 80, 120),False), "prof": 0.50, "score": False},#(abscisse,ordonée,longeur,largeur)
+    {"nom": "poubelle_jaune", "rect": coefres(( 1920,1080),(200, 396, 69, 100),False), "prof": 0.45, "score": False},
+    {"nom": "tele_mousse",    "rect": coefres(( 1920,1080),(550, 391, 66, 70),False) , "prof": 0.35, "score": False}, # Obstacle derrière
+    {"nom": "rouge",    "rect": coefres(( 1920,1080),(100, 500, 120, 70),False) , "prof": 0.35, "score": False}
 ]
+plan=[[zones_interactives[0], zones_interactives[3]],[zones_interactives[1], zones_interactives[2]], []]
 
 # --- FONCTIONS ---
 
@@ -62,13 +68,18 @@ def actualiser_physique(obj, dt, h_limite):
             return reset_balle(obj)
     return obj
 
+
 def verifier_tous_les_impacts(obj_balle, liste_des_objets):
     if not obj_balle['en_vol']: return None
-    balle_rect = pygame.Rect(obj_balle['x'] - 8, obj_balle['y'] - 8, 16, 16)
+
+    # On crée un rect autour de la position actuelle de la balle
+    balle_rect = pygame.Rect(obj_balle['x'] - 10, obj_balle['y'] - 10, 20, 20)
+
     for zone in liste_des_objets:
         if zone['rect'].colliderect(balle_rect):
-            # On vérifie si la balle est à la bonne profondeur (marge de 0.04)
-            if abs(obj_balle['echelle'] - zone['prof']) < 0.04:
+            # IMPORTANT : On vérifie si la balle a atteint OU dépassé la profondeur de l'objet
+            # Au lieu de chercher l'égalité parfaite, on regarde si elle est "plus loin"
+            if obj_balle['echelle'] <= zone['prof']+0.05:
                 return zone
     return None
 
@@ -89,8 +100,16 @@ while continuer:
             is_dragging = False
             dx_tens, dy_tens = dechet['x'] - POINT_ORIGINE[0], dechet['y'] - POINT_ORIGINE[1]
             if math.hypot(dx_tens, dy_tens) > 20:
-                puissance = 16
+                puissance = 18
                 dechet['vx'], dechet['vy'], dechet['en_vol'] = -dx_tens * puissance, -dy_tens * puissance, True
+                print(dy_tens)
+                if dy_tens <=65:
+                    lst=plan[0]
+                elif dy_tens <=110:
+                    lst=plan[1]
+                else:
+                    lst=plan[2]
+
             else: dechet = reset_balle(dechet)
 
     if is_dragging:
@@ -105,33 +124,36 @@ while continuer:
 
     dechet = actualiser_physique(dechet, dt, hauteur)
 
-    # --- LOGIQUE D'IMPACT AMÉLIORÉE ---
-    impact = verifier_tous_les_impacts(dechet, zones_interactives)
 
-    if impact:
-        if impact['score'] and dechet['vy'] > 0:
-            print(f"SCORE ! Dans la {impact['nom']}")
-            dechet = reset_balle(dechet)
-        else:
-            # --- CALCUL DU REBOND (HAUT + CÔTÉ) ---
-            print(f"BONG ! Rebond sur {impact['nom']}")
+    # --- LOGIQUE D'IMPACT ---
+    if dechet['en_vol']:
+        impact = verifier_tous_les_impacts(dechet, lst)
 
-            # 1. On l'envoie vers le haut (vy négatif)
-            dechet['vy'] = -300
-
-            # 2. On détermine si on l'envoie à gauche ou à droite
-            # Si le centre de la balle est à gauche du centre de l'obstacle -> Repart à gauche
-            if dechet['x'] < impact['rect'].centerx:
-                dechet['vx'] = -200  # Vers la gauche
+        if impact:
+            if impact['score']  and dechet['vy'] > 0:
+                dechet = reset_balle(dechet)
             else:
-                dechet['vx'] = 200  # Vers la droite
+            # --- REBOND FLUIDE ---
+            # On inverse la vitesse verticale avec un amorti (0.6)
+                dechet['vy'] = -abs(dechet['vy']) * 0.6
 
-            # 3. On réduit l'échelle pour simuler qu'elle est projetée un peu vers nous
-            dechet['distance'] -= 0.2
+            # On ajoute un petit "boost" vers le haut pour compenser la gravité
+            # et éviter que la balle ne retombe immédiatement dans le carré
+                dechet['vy'] -= 150
 
-            # 4. On désactive temporairement la détection pour éviter que la balle
-            # ne retouche l'objet instantanément (le bug du "bloqué")
-            dechet['y'] -= 20
+            # Rebond latéral basé sur la position d'impact (plus fluide)
+                centre_objet = impact['rect'].centerx
+                ecart = dechet['x'] - centre_objet
+                dechet['vx'] += ecart * 2  # La balle part vers l'extérieur du centre
+
+            # Correction de position pour éviter le "collage"
+            # On la place juste au-dessus du bord de l'obstacle
+                dechet['y'] = impact['rect'].top-30
+
+            # On réduit un peu la distance pour l'effet 3D
+                dechet['distance'] = max(0, dechet['distance'] - 0.2)
+
+            print(f"Rebond fluide sur {impact['nom']}")
     # --- DESSIN ---
     fenetre.fill((50, 80, 120)) # Remplace par ton image de fond : fenetre.blit(image_fond, (0,0))
 
