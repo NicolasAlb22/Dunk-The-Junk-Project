@@ -20,14 +20,17 @@ def coefres (T_ecran : tuple, resact : tuple, score : bool) :
 # --- DÉFINITION DES ZONES (Hitboxes) ---
 # Ajoute ici tous les objets de l'image de Nicola
 
-zones_interactives = [
-    {"nom": "poubelle_verte", "rect": coefres(T_ecran,(380, 420, 80, 120),False), "prof": 0.50, "score": False},#(abscisse,ordonée,longeur,largeur)
-    {"nom": "poubelle_jaune", "rect": coefres(T_ecran,(200, 396, 69, 100),False), "prof": 0.45, "score": False},
-    {"nom": "tele_mousse",    "rect": coefres(T_ecran,(550, 391, 66, 70),False) , "prof": 0.35, "score": False}, # Obstacle derrière
-    {"nom": "rouge",    "rect": coefres(T_ecran,(100, 500, 120, 70),False) , "prof": 0.35, "score": False}
+
+z1 = [
+    {"nom": "poubelle_jaune", "rect": coefres(T_ecran,(380, 420, 80, 120),True), "prof": 0.50, "score": True},#(abscisse,ordonée,longeur,largeur)
+    {"nom": "poubelle_verte", "rect": coefres(T_ecran,(200, 396, 69, 100),True), "prof": 0.45, "score": True},
+    {"nom": "poubelle_noire",    "rect": coefres(T_ecran,(550, 391, 66, 80),True) , "prof": 0.35, "score": True}, # Obstacle derrière
+    {"nom": "tele",    "rect": coefres(T_ecran,(365, 290, 70, 70),False) , "prof": 0.35, "score": False},
+    {"nom": "cube_bleu",    "rect": coefres(T_ecran,(0, 210, 80, 130),False) , "prof": 0.35, "score": False},
+    {"nom": "cube_gris",    "rect": coefres(T_ecran,(0, 340, 140, 260),False) , "prof": 0.35, "score": False}
 ]
-plan=[[zones_interactives[0], ],[zones_interactives[1], zones_interactives[2]], [zones_interactives[3]]]
-# plan1=
+plan1 = [[z1[0], z1[4], z1[5]], [z1[1], z1[2]], [z1[3]]]
+
 
 # --- FONCTIONS ---
 
@@ -138,7 +141,7 @@ def lancer(T_ecran, dechet, plan):
 
             if impact:
                 if impact['score']  and dechet['vy'] > 0:
-                    dechet = reset_balle(dechet)
+                    dechet = reset_balle(dechet, POINT_ORIGINE)
                 else:
                 # --- REBOND FLUIDE ---
                 # On inverse la vitesse verticale avec un amorti (0.6)
@@ -165,9 +168,10 @@ def lancer(T_ecran, dechet, plan):
         # fenetre.fill((50, 80, 120)) # Remplace par ton image de fond : fenetre.blit(image_fond, (0,0))
 
         # Dessin des hitboxes (pour t'aider à caler, à enlever à la fin)
-        for z in zones_interactives:
-            couleur_box = (0, 255, 0) if z['score'] else (255, 0, 0)
-            pygame.draw.rect(fenetre, couleur_box, z['rect'], 2)
+        for tab in plan:
+            for obj in tab:
+                couleur_box = (0, 255, 0) if obj['score'] else (255, 0, 0)
+                pygame.draw.rect(fenetre, couleur_box, obj['rect'], 2)
 
         # Dessin de la balle avec gestion simple de profondeur
         taille = max(int(30 * dechet['echelle']), 4)
@@ -179,4 +183,4 @@ def lancer(T_ecran, dechet, plan):
 
         pygame.display.flip()
 
-lancer(T_ecran, dechet, plan)
+lancer(T_ecran, dechet, plan1)
