@@ -1,20 +1,9 @@
-import math
+import random
 
-class Projectile:
-    def __init__(self, x, y, speed, angle_deg, gravity=20):
-        self.x = x
-        self.y = y
+def chosir_dechet(dico):
+    tab = ["verte","jaune","noire"]
+    a = random.randint(2)
+    choisi = dico[tab[a]]
+    b = random.randint(len(choisi))
+    return choisi[b]
 
-        angle = math.radians(angle_deg)
-        self.vx = speed * math.cos(angle)
-        self.vy = speed * math.sin(angle)
-
-        self.g = gravity
-
-    def update(self, dt):
-        # Mise à jour position
-        self.x += self.vx * dt
-        self.y += self.vy * dt
-
-        # Gravité
-        self.vy -= self.g * dt

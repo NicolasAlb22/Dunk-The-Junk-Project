@@ -67,3 +67,11 @@ z3=[
 
   ]
 plan3 = [ [z3[6],z3[7]] , [z3[0],z3[9],z3[1]] , [z3[4],z3[11],z3[8],z3[10],z3[2],z3[3],z3[5]] ]
+
+def charg_donne_map(adresse_img):
+    if adresse_img == "Image/mapLevel1.png":
+        return plan1
+    elif adresse_img == "Image/mapLevel2.png":
+        return plan2
+    elif adresse_img == "Image/mapLevel3.png":
+        return plan3
