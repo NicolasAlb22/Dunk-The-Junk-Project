@@ -29,9 +29,11 @@ z1 = [
     {"nom": "cube_bleu",    "rect": coefres(T_ecran,(0, 210, 80, 130),False) , "prof": 0.75, "score": False},
     {"nom": "cube_gris",    "rect": coefres(T_ecran,(0, 340, 140, 260),False) , "prof": 0.75, "score": False},
     {"nom": "objet_marron",    "rect": coefres(T_ecran,(633, 402, 170, 50) , False) , "prof": 0.75, "score": False},
-    {"nom": "sol1", "rect": coefres(T_ecran,(0, 500, T_ecran[0], 100),False), "prof": 0.75, "score": False}
+    {"nom": "sol1", "rect": coefres(T_ecran,(0, 500, T_ecran[0], 100),False), "prof": 0.75, "score": False},
+    {"nom": "sol3", "rect": coefres(T_ecran,(0, 420, T_ecran[0], 30),False), "prof": 0.75, "score": False},
+    {"nom": "sol2", "rect": coefres(T_ecran,(0, 450, T_ecran[0], 50),False), "prof": 0.75, "score": False}
 ]
-plan1 = [[z1[0], z1[4], z1[5], z1[7]], [z1[1], z1[2]], [z1[3],z1[6]]]
+plan1 = [[z1[0], z1[4], z1[5], z1[7]], [z1[1], z1[2],z1[9]], [z1[3],z1[6],z1[8]]]
 
 
 # z2=[
