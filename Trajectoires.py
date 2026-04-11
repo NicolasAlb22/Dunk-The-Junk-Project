@@ -121,7 +121,7 @@ def actualiser_physique(obj, dt, h_limite, POINT_ORIGINE):
         obj['distance'] += 2.5 * dt
         obj['echelle'] = 1.0 / (1.0 + obj['distance'] * 0.2)
         if (obj['y'] > h_limite + 100 and obj['vy'] > 0) or obj['echelle'] < 0.15:
-            return reset_balle(obj, POINT_ORIGINE)
+            return -3
     return obj
 
 
@@ -186,7 +186,13 @@ def lancer(T_ecran, ordure, plan,chemin_map):
                     else:
                         lst=plan[2]
 
-                else: dechet = reset_balle(dechet, POINT_ORIGINE)
+                else:
+                    print(-3)
+                    # ArgentAnime(dechet['x'], dechet['y'].update(dt))
+                    # txt_gain = police.render("-3€", True, (255, 215, 0))
+                    # fenetre.blit(txt_gain, (anim.x, anim.y))
+                    # if anim.termine: animations.remove(anim)
+                    return -3
 
         if is_dragging:
             dx_m, dy_m = mouse_pos[0] - POINT_ORIGINE[0], mouse_pos[1] - POINT_ORIGINE[1]
@@ -198,7 +204,17 @@ def lancer(T_ecran, ordure, plan,chemin_map):
                 dechet['x'] = POINT_ORIGINE[0] + math.cos(angle) * dist_visuelle
                 dechet['y'] = POINT_ORIGINE[1] + math.sin(angle) * dist_visuelle
 
-        dechet = actualiser_physique(dechet, dt, hauteur, POINT_ORIGINE)
+        bis = actualiser_physique(dechet, dt, hauteur, POINT_ORIGINE)
+        if bis ==-3:
+            print(-3)
+            # ArgentAnime(dechet['x'], dechet['y'].update(dt))
+            # txt_gain = police.render("-3€", True, (255, 215, 0))
+            # fenetre.blit(txt_gain, (anim.x, anim.y))
+            # if anim.termine: animations.remove(anim)
+            return -3
+        else:
+            dechet = bis
+
         # Si la balle est en vol, on augmente le compteur de temps
         if dechet['en_vol']:
             temps_vol += dt
