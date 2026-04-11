@@ -4,7 +4,7 @@ import Argent
 
 def jeu():
     pygame.init()
-    screen = pygame.display.set_mode((750, 750))
+    screen = pygame.display.set_mode((0,0))
     jouer = Jouer(screen)
     menu = Menu(screen)
     boutique = Boutique(screen)
@@ -12,16 +12,15 @@ def jeu():
     skin = Skin(screen)
     reglage = Reglage(screen)
     boutons = menu.boutons
-    image_menu = pygame.image.load("dechet.png").convert()
-    image_boutique = pygame.image.load("magasin.png").convert()
-
-    image_reglage = pygame.image.load("dechet.png").convert()
-    image_skin = pygame.image.load("dechet.png").convert()
-    image_monde = pygame.image.load("dechet.png").convert()
-    image_article = pygame.image.load("dechet.png").convert()
-    image_m1 = pygame.image.load("dechet.png").convert()
-    image_m2 = pygame.image.load("dechet.png").convert()
-    image_m3 = pygame.image.load("dechet.png").convert()
+    image_menu = pygame.transform.scale(pygame.image.load("Images/Menu.dtk.jpeg"), screen.get_size())
+    image_boutique = pygame.image.load("Images/magasin.png").convert()
+    image_reglage = pygame.image.load("Images/magasin.png").convert()
+    image_skin = pygame.image.load("Images/magasin.png").convert()
+    image_monde = pygame.image.load("Images/magasin.png").convert()
+    image_article = pygame.image.load("Images/dechet.png").convert()
+    image_m1 = pygame.image.load("Images/dechet.png").convert()
+    image_m2 = pygame.image.load("Images/dechet.png").convert()
+    image_m3 = pygame.image.load("Images/dechet.png").convert()
 
     background = image_menu
     screen.blit(image_menu, (0, 0))
@@ -85,33 +84,39 @@ def jeu():
 class Jouer:
     def __init__(self, screen):
         # self.screen = screen
-        self.bouton_menu = Bouton(screen, pygame.image.load("maison.png").convert(), "menu", (660, 20), 30, 30, False,
+        self.bouton_menu = Bouton(screen, pygame.image.load("Images/d_rouge.png").convert(), "menu", (660, 20), 30, 30, False,
                                   True)
-        self.bouton_reglage = Bouton(screen, pygame.image.load("reglage.png").convert(), "reglage", (700, 20), 30, 30,
+        self.bouton_reglage = Bouton(screen, pygame.image.load("Images/paramètres.png").convert(), "reglage", (700, 20), 30, 30,
                                      False, True)
         self.boutons = [self.bouton_menu, self.bouton_reglage]
 
 
 class Menu:
     def __init__(self, screen):
-        # self.screen = screen
-        self.bouton_monde = Bouton(screen, pygame.image.load("poubelle_jaune.png").convert(), "monde", (50, 300), 150,
-                                   180)  # bas gauche
-        self.bouton_skin = Bouton(screen, pygame.image.load("poubelle_noire.png").convert(), "skin", (190, 300), 150,
-                                  180)  # bas milieu
-        self.bouton_magasin = Bouton(screen, pygame.image.load("poubelle_verte.png").convert(), "boutique", (330, 300),
-                                     150, 180)  # bas droit
-        self.bouton_reglage = Bouton(screen, pygame.image.load("reglage.png").convert(), "reglage", (700, 20), 30, 30,
-                                     False, True)  # haut droit
-        self.boutons = [self.bouton_monde, self.bouton_skin, self.bouton_magasin, self.bouton_reglage]
+        self.screen = screen
+        self.place = pygame.Rect(self.screen.get_rect())
+        self.bouton_monde = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/play.png"), (200, 65), ),"monde",(self.place.center[0] - 200//2, self.place.center[1]-100), 200,
+                                   65, False)  # bas gauche
+        self.bouton_personnaliser = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/play.png"), (200, 65), ),"skin",(self.place.center[0] - 200//2, self.place.center[1]-20), 200,
+                                   65, False) # bas milieu
+        self.bouton_magasin = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/boutique.png"), (200, 65), ),"magasin",(self.place.center[0] - 200//2, self.place.center[1]+60), 200,
+                                   65, False) # bas droit
+        image_vendu = pygame.image.load("Images/reglage.png").convert()
+        self.bouton_reglage = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"reglage",(self.place.topright[0] - 250, self.place.topright[1]+35), 200,
+                                   65, False) # haut droit
+        self.bouton_quitter = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/quitter.png"), (200,65)), "", (self.place.center[0] - 200//2, self.place.center[1]+140),
+                                     200, 65, False)
+        self.boutons = [self.bouton_monde, self.bouton_personnaliser, self.bouton_magasin, self.bouton_reglage, self.bouton_quitter]
+
+
 
 
 class Monde:
     def __init__(self, screen):
         # self.screen = screen
-        self.bouton_menu = Bouton(screen, pygame.image.load("maison.png").convert(), "menu", (660, 20), 30, 30, False,
+        self.bouton_menu = Bouton(screen, pygame.image.load("Images/d_rouge.png").convert(), "menu", (660, 20), 30, 30, False,
                                   True)
-        self.bouton_reglage = Bouton(screen, pygame.image.load("reglage.png").convert(), "reglage", (700, 20), 30, 30,
+        self.bouton_reglage = Bouton(screen, pygame.image.load("Images/paramètres.png").convert(), "reglage", (700, 20), 30, 30,
                                      False, True)
         self.bouton_1 = 0
         self.bouton_2 = 0
@@ -123,9 +128,9 @@ class Monde:
 class Skin:
     def __init__(self, screen):
         # self.screen = screen
-        self.bouton_menu = Bouton(screen, pygame.image.load("maison.png").convert(), "menu", (660, 20), 30, 30, False,
+        self.bouton_menu = Bouton(screen, pygame.image.load("Images/d_rouge.png").convert(), "menu", (660, 20), 30, 30, False,
                                   True)
-        self.bouton_reglage = Bouton(screen, pygame.image.load("reglage.png").convert(), "reglage", (700, 20), 30, 30,
+        self.bouton_reglage = Bouton(screen, pygame.image.load("Images/paramètres.png").convert(), "reglage", (700, 20), 30, 30,
                                      False, True)
         self.boutons = [self.bouton_menu, self.bouton_reglage]
 
@@ -133,7 +138,7 @@ class Skin:
 class Reglage:
     def __init__(self, screen):
         # self.screen = screen
-        self.bouton_menu = Bouton(screen, pygame.image.load("maison.png").convert(), "menu", (660, 20), 30, 30, False,
+        self.bouton_menu = Bouton(screen, pygame.image.load("Images/d_rouge.png").convert(), "menu", (660, 20), 30, 30, False,
                                   True)
         self.boutons = [self.bouton_menu]
 
@@ -141,66 +146,66 @@ class Reglage:
 class Boutique:
     def __init__(self, screen):
         # self.screen = screen
-        self.bouton_menu = Bouton(screen, pygame.image.load("maison.png").convert(), "menu", (660, 20), 30, 30, False,
+        self.bouton_menu = Bouton(screen, pygame.image.load("Images/d_rouge.png").convert(), "menu", (660, 20), 30, 30, False,
                                   True)
-        self.bouton_reglage = Bouton(screen, pygame.image.load("reglage.png").convert(), "reglage", (700, 20), 30, 30,
+        self.bouton_reglage = Bouton(screen, pygame.image.load("Images/paramètres.png").convert(), "reglage", (700, 20), 30, 30,
                                      False, True)  # haut droit
-        self.bouton_melange = Bouton(screen, pygame.image.load("actualiser.png").convert(), "melange", (440, 55), 40,
+        self.bouton_melange = Bouton(screen, pygame.image.load("Images/d_rouge.png").convert(), "melange", (440, 55), 40,
                                      40, False, True)  # haut droit
 
         # faire comme dans harry potter
         bis = [
-            {"nom": "Canette compressée", "image": pygame.image.load("canette_compressée.png").convert(),
+            {"nom": "Canette compressée", "image": pygame.image.load("Images/canette_compressée.png").convert(),
              "pos": [50, 50], "prix": 50, "descr": "Une canette écrasée après un long combat contre la soif.",
              "proba": 30, "bonus": 10, "type": "jaune"},
 
-            {"nom": "Bouteille en verre", "image": pygame.image.load("bouteille_en_verre.png").convert(),
+            {"nom": "Bouteille en verre", "image": pygame.image.load("Images/bouteille_en_verre.png").convert(),
              "pos": [50, 50], "prix": 80, "descr": "Ancienne bouteille, encore prête à voler en éclats.", "proba": 25,
              "bonus": 15, "type": "vert"},
 
-            {"nom": "Sac poubelle", "image": pygame.image.load("sac_poubelle.png").convert(), "pos": [50, 50],
+            {"nom": "Sac poubelle", "image": pygame.image.load("Images/brique_de_lait.png").convert(), "pos": [50, 50],
              "prix": 40, "descr": "Rempli de mystères… et d’odeurs douteuses.", "proba": 35, "bonus": 8,
              "type": "noir"},
 
-            {"nom": "Brique de lait", "image": pygame.image.load("brique_de_lait.png").convert(), "pos": [50, 50],
+            {"nom": "Brique de lait", "image": pygame.image.load("Images/brique_de_lait.png").convert(), "pos": [50, 50],
              "prix": 100, "descr": "Vide, mais encore utile pour un bon tir.", "proba": 20, "bonus": 20,
              "type": "jaune"},
 
-            {"nom": "Flacon toxique", "image": pygame.image.load("flacon_toxique.png").convert(), "pos": [50, 50],
+            {"nom": "Flacon toxique", "image": pygame.image.load("Images/flacon_toxique.png").convert(), "pos": [50, 50],
              "prix": 150, "descr": "Un liquide louche bouillonne à l’intérieur.", "proba": 15, "bonus": 30,
              "type": "noir"},
 
-            {"nom": "Bocal ancien", "image": pygame.image.load("bocal_ancien.png").convert(), "pos": [50, 50],
+            {"nom": "Bocal ancien", "image": pygame.image.load("Images/bocal_ancien.png").convert(), "pos": [50, 50],
              "prix": 200, "descr": "Un vieux bocal solide, témoin d’un autre temps.", "proba": 12, "bonus": 40,
              "type": "vert"},
 
-            {"nom": "Journal roulé", "image": pygame.image.load("vendu.png").convert(), "pos": [50, 50], "prix": 90,
+            {"nom": "Journal roulé", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 90,
              "descr": "Les nouvelles d’hier, prêtes à être recyclées.", "proba": 22, "bonus": 18, "type": "jaune"},
 
-            {"nom": "Déchet compacté", "image": pygame.image.load("vendu.png").convert(), "pos": [50, 50], "prix": 130,
+            {"nom": "Déchet compacté", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 130,
              "descr": "Un bloc dense de déchets indéfinissables.", "proba": 18, "bonus": 22, "type": "noir"},
 
-            {"nom": "Verre fragile", "image": pygame.image.load("vendu.png").convert(), "pos": [50, 50], "prix": 250,
+            {"nom": "Verre fragile", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 250,
              "descr": "Magnifique mais prêt à se briser au moindre choc.", "proba": 10, "bonus": 50, "type": "vert"},
 
-            {"nom": "Pack recyclage ultime", "image": pygame.image.load("vendu.png").convert(), "pos": [50, 50],
+            {"nom": "Pack recyclage ultime", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50],
              "prix": 400, "descr": "Un assemblage parfait de recyclage maîtrisé.", "proba": 5, "bonus": 60,
              "type": "multi"},
 
-            {"nom": "Boîte de conserve cabossée", "image": pygame.image.load("vendu.png").convert(), "pos": [50, 50],
+            {"nom": "Boîte de conserve cabossée", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50],
              "prix": 70, "descr": "Elle a vécu… mais elle vole encore droit.", "proba": 28, "bonus": 12,
              "type": "jaune"},
 
-            {"nom": "Verre fissuré", "image": pygame.image.load("vendu.png").convert(), "pos": [50, 50], "prix": 140,
+            {"nom": "Verre fissuré", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 140,
              "descr": "Une simple erreur et il explose en morceaux.", "proba": 17, "bonus": 28, "type": "vert"},
 
-            {"nom": "Restes alimentaires", "image": pygame.image.load("vendu.png").convert(), "pos": [50, 50],
+            {"nom": "Restes alimentaires", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50],
              "prix": 60, "descr": "Ça sent mauvais… mais c’est efficace.", "proba": 32, "bonus": 9, "type": "noir"},
 
-            {"nom": "Carton plié", "image": pygame.image.load("vendu.png").convert(), "pos": [50, 50], "prix": 110,
+            {"nom": "Carton plié", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 110,
              "descr": "Léger, précis, parfait pour viser loin.", "proba": 21, "bonus": 19, "type": "jaune"},
 
-            {"nom": "Bouteille cassée", "image": pygame.image.load("vendu.png").convert(), "pos": [50, 50], "prix": 300,
+            {"nom": "Bouteille cassée", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 300,
              "descr": "Dangereuse, mais redoutablement efficace.", "proba": 9, "bonus": 55, "type": "vert"}
         ]
         self.articles = [Article(screen, bis[i]) for i in range(len(bis))]
@@ -310,9 +315,9 @@ class Article():
         self.proba = dico['proba']
         self.bonus = dico['bonus']
         self.type = dico['type']
-        self.bouton_acheter = Bouton(screen, pygame.image.load("vendu.png").convert(), "acheter", [260, 570], 230, 50,
+        self.bouton_acheter = Bouton(screen, pygame.image.load("Images/vendu.png").convert(), "acheter", [260, 570], 230, 50,
                                      False, True)
-        self.bouton_boutique = Bouton(screen, pygame.image.load("magasin.png").convert(), "boutique", [195, 630], 360,
+        self.bouton_boutique = Bouton(screen, pygame.image.load("Images/magasin.png").convert(), "boutique", [195, 630], 360,
                                       70, False, True)
         self.boutons = [self.bouton_acheter, self.bouton_boutique,
                         self]  # car quand on va faire self.afficher ça va appeler la fonction même si à la base on veut juste afficher les boutons
