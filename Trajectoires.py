@@ -7,11 +7,6 @@ pygame.init()
 # --- PARAMÈTRES ---
 T_ecran = (1920, 1080)
 
-dechet = {
-    'x': 0, 'y': 0,
-    'vx': 0, 'vy': 0, 'distance': 0, 'echelle': 1.0, 'en_vol': False
-}
-
 # is_dragging = False
 def coefres (T_ecran : tuple, resact : tuple, score : bool) :
     return pygame.Rect((resact[0]/800)*T_ecran[0], (resact[1]/600)*T_ecran[1], (resact[2]/800)*T_ecran[0], (resact[3]*T_ecran[1]/(600*(3* score+1))))
@@ -21,19 +16,19 @@ def coefres (T_ecran : tuple, resact : tuple, score : bool) :
 # Ajoute ici tous les objets de l'image de Nicola
 
 
-# z1 = [
-#     {"nom": "poubelle_jaune", "rect": coefres(T_ecran,(390, 420, 50, 100),True), "prof": 0.75, "score": True},#(abscisse,ordonée,longeur,largeur)
-#     {"nom": "poubelle_verte", "rect": coefres(T_ecran,(210, 396, 30, 80),True), "prof": 0.75, "score": True},
-#     {"nom": "poubelle_noire",    "rect": coefres(T_ecran,(560, 391, 30, 60),True) , "prof": 0.75, "score": True}, # Obstacle derrière
-#     {"nom": "tele",    "rect": coefres(T_ecran,(365, 290, 70, 70),False) , "prof": 0.75, "score": False},
-#     {"nom": "cube_bleu",    "rect": coefres(T_ecran,(0, 210, 80, 130),False) , "prof": 0.75, "score": False},
-#     {"nom": "cube_gris",    "rect": coefres(T_ecran,(0, 340, 140, 260),False) , "prof": 0.75, "score": False},
-#     {"nom": "objet_marron",    "rect": coefres(T_ecran,(633, 402, 170, 50) , False) , "prof": 0.75, "score": False},
-#     {"nom": "sol1", "rect": coefres(T_ecran,(0, 500, T_ecran[0], 100),False), "prof": 0.75, "score": False},
-#     {"nom": "sol3", "rect": coefres(T_ecran,(0, 450, T_ecran[0], 20),False), "prof": 0.75, "score": False},
-#     {"nom": "sol2", "rect": coefres(T_ecran,(0, 470, T_ecran[0], 30),False), "prof": 0.75, "score": False}
-# ]
-# plan1 = [[z1[0], z1[4], z1[5], z1[7]], [z1[1], z1[2],z1[9]], [z1[3],z1[6],z1[8]]]
+z1 = [
+    {"nom": "jaune", "rect": coefres(T_ecran,(390, 420, 50, 100),True), "prof": 0.75, "score": True},#(abscisse,ordonée,longeur,largeur)
+    {"nom": "verte", "rect": coefres(T_ecran,(210, 396, 30, 80),True), "prof": 0.75, "score": True},
+    {"nom": "noire",   "rect": coefres(T_ecran,(560, 391, 30, 60),True) , "prof": 0.75, "score": True}, # Obstacle derrière
+    {"nom": "tele",    "rect": coefres(T_ecran,(365, 290, 70, 70),False) , "prof": 0.75, "score": False},
+    {"nom": "cube_bleu",    "rect": coefres(T_ecran,(0, 210, 80, 130),False) , "prof": 0.75, "score": False},
+    {"nom": "cube_gris",    "rect": coefres(T_ecran,(0, 340, 140, 260),False) , "prof": 0.75, "score": False},
+    {"nom": "objet_marron",    "rect": coefres(T_ecran,(633, 402, 170, 50) , False) , "prof": 0.75, "score": False},
+    {"nom": "sol1", "rect": coefres(T_ecran,(0, 500, T_ecran[0], 100),False), "prof": 0.75, "score": False},
+    {"nom": "sol3", "rect": coefres(T_ecran,(0, 450, T_ecran[0], 100),False), "prof": 0.75, "score": False},
+    {"nom": "sol2", "rect": coefres(T_ecran,(0, 470, T_ecran[0], 100),False), "prof": 0.75, "score": False}
+]
+plan1 = [[z1[0], z1[4], z1[5], z1[7]], [z1[1], z1[2],z1[9]], [z1[3],z1[6],z1[8]]]
 
 
 # z2=[
@@ -48,20 +43,23 @@ def coefres (T_ecran : tuple, resact : tuple, score : bool) :
 # ]
 # plan2=[[z2[3],z2[4],z2[5]],[z2[0],z2[7]],[z2[1],z2[2],z2[6]]]
 
-z3=[
-        {"nom": "poubelle_verte", "rect": coefres(T_ecran,(151, 352, 60, 80),True), "prof": 0.75, "score": True},
-        {"nom": "poubelle_jaune", "rect": coefres(T_ecran,(546, 270, 55, 80),True), "prof": 0.75, "score": True},
-        {"nom": "poubelle_noir", "rect": coefres(T_ecran,(335, 340, 30, 60),True), "prof": 0.75, "score": True},
-        {"nom": "cube_bleu", "rect": coefres(T_ecran,(1, 130, 30, 120),False), "prof": 0.75, "score": False},
-        {"nom": "cube_gris", "rect": coefres(T_ecran,(1, 251, 95, 250),False), "prof": 0.75, "score": False},
-        {"nom": "sol1", "rect": coefres(T_ecran,(0, 480, T_ecran[0], 120),False), "prof": 0.75, "score": False},
-        {"nom": "sol3", "rect": coefres(T_ecran,(0, 400, T_ecran[0], 30),False), "prof": 0.75, "score": False},
-        {"nom": "sol2", "rect": coefres(T_ecran,(0, 430, T_ecran[0], 50),False), "prof": 0.75, "score": False},
-        {"nom": "table_poubelle_jaune", "rect": coefres(T_ecran,(470, 350, 130, 10),False), "prof": 0.75, "score": False},
-        {"nom": "table_cote_noir", "rect": coefres(T_ecran,(190, 310, 140, 10),False), "prof": 0.75, "score": False}
-
-  ]
-plan3 = [ [z3[3],z3[4],z3[5]] , [z3[0],z3[7]] , [z3[2],z3[9],z3[6],z3[8],z3[1]] ]
+# z3=[
+#         {"nom": "poubelle_verte", "rect": coefres(T_ecran,(151, 352, 60, 80),True), "prof": 0.75, "score": True},
+#         {"nom": "poubelle_verte_bordure", "rect": coefres(T_ecran,(150, 355, 63, 77),False), "prof": 0.75, "score": False},
+#         {"nom": "poubelle_jaune", "rect": coefres(T_ecran,(546, 270, 55, 80),True), "prof": 0.75, "score": True},
+#         {"nom": "poubelle_jaune_bordure", "rect": coefres(T_ecran,(543, 273, 61, 77),False), "prof": 0.75, "score": False},
+#         {"nom": "poubelle_noir", "rect": coefres(T_ecran,(335, 340, 30, 60),True), "prof": 0.75, "score": True},
+#         {"nom": "poubelle_noir_bordure", "rect": coefres(T_ecran,(329, 343, 42, 57),False), "prof": 0.75, "score": False},
+#         {"nom": "cube_bleu", "rect": coefres(T_ecran,(1, 130, 30, 120),False), "prof": 0.75, "score": False},
+#         {"nom": "cube_gris", "rect": coefres(T_ecran,(1, 251, 95, 350),False), "prof": 0.75, "score": False},
+#         # {"nom": "sol1", "rect": coefres(T_ecran,(0, 480, T_ecran[0], 120),False), "prof": 0.75, "score": False},
+#         {"nom": "sol3", "rect": coefres(T_ecran,(0, 400, T_ecran[0], 30),False), "prof": 0.75, "score": False},
+#         {"nom": "sol2", "rect": coefres(T_ecran,(0, 450, T_ecran[0], 50),False), "prof": 0.75, "score": False},
+#         {"nom": "table_poubelle_jaune", "rect": coefres(T_ecran,(470, 350, 130, 10),False), "prof": 0.75, "score": False},
+#         {"nom": "table_cote_noir", "rect": coefres(T_ecran,(190, 310, 140, 10),False), "prof": 0.75, "score": False}
+#
+#   ]
+# plan3 = [ [z3[6],z3[7]] , [z3[0],z3[9],z3[1]] , [z3[4],z3[11],z3[8],z3[10],z3[2],z3[3],z3[5]] ]
 #---POUR ARGENT---#
 class ArgentAnime:
     def __init__(self, x, y):
@@ -132,10 +130,15 @@ def verifier_tous_les_impacts(obj_balle, liste_des_objets):
 
 
 # --- BOUCLE PRINCIPALE ---
-def lancer(T_ecran, dechet, plan,chemin_map):
-    is_dragging = False
+def lancer(T_ecran, ordure, plan,chemin_map):
     fenetre = pygame.display.set_mode(T_ecran, pygame.FULLSCREEN)
     largeur, hauteur = fenetre.get_size()
+    is_dragging = False
+    dechet = {
+        'x': 0, 'y': 0,
+        'vx': 0, 'vy': 0, 'distance': 0, 'echelle': 1.0, 'en_vol': False,
+        'type': ordure['type'], 'image': pygame.transform.scale(pygame.image.load(ordure['image']).convert(), (60, 60)),
+    }
     POINT_ORIGINE = (largeur // 2, hauteur - 200)
     dechet['x'] = POINT_ORIGINE[0]
     dechet['y'] = POINT_ORIGINE[1]
@@ -143,10 +146,10 @@ def lancer(T_ecran, dechet, plan,chemin_map):
     fps = 60
     img = pygame.image.load(chemin_map).convert()
     img = pygame.transform.scale(img, T_ecran)
-    argent_total = 0
     animations = []
     police = pygame.font.SysFont("Arial", 40, bold=True)
     temps_vol = 0
+
     while True:
         fenetre.blit(img, [0, 0])
         dt = horloge.tick(fps) / 1000.0
@@ -190,8 +193,13 @@ def lancer(T_ecran, dechet, plan,chemin_map):
             temps_vol += dt
             # Si plus de 8 secondes, on reset
             if temps_vol > 5:
-                dechet = reset_balle(dechet, POINT_ORIGINE)
-                temps_vol = 0
+                print(-3)
+                # ArgentAnime(dechet['x'], dechet['y'].update(dt))
+                # txt_gain = police.render("-3€", True, (255, 215, 0))
+                # fenetre.blit(txt_gain, (anim.x, anim.y))
+                # if anim.termine: animations.remove(anim)
+                return -3
+
         else:
             # Si la balle n'est pas en vol (au repos), on remet le compteur à zéro
             temps_vol = 0
@@ -201,10 +209,14 @@ def lancer(T_ecran, dechet, plan,chemin_map):
 
             if impact:
                 if impact['score'] and dechet['vy'] > 0:
-                    argent_total += 10
-                    animations.append(ArgentAnime(dechet['x'], dechet['y']))
-                    dechet = reset_balle(dechet, POINT_ORIGINE)
-                else:
+                    if dechet['type']== impact['nom'] :
+                        print("10")
+                        # animations.append(ArgentAnime(dechet['x'], dechet['y']))
+                        return 10
+                    print("-5")
+                    return -5
+
+                else :
                     # --- REBOND FLUIDE ET PHSIQUE ---
 
                     # # 1. Calcul de l'angle d'éjection (Horizontal)
@@ -243,8 +255,15 @@ def lancer(T_ecran, dechet, plan,chemin_map):
                 pygame.draw.rect(fenetre, couleur_box, obj['rect'], 2)
 
         # Dessin de la balle avec gestion simple de profondeur
-        taille = max(int(30 * dechet['echelle']), 4)
-        pygame.draw.circle(fenetre, (100, 255, 100), (int(dechet['x']), int(dechet['y'])), taille)
+        # 1. On calcule la taille (diamètre)
+        taille = max(int(80 * dechet['echelle']), 8)
+
+        # 2. On CRÉE la nouvelle image redimensionnée et on la stocke dans une variable
+        skin_redim = pygame.transform.scale(dechet['image'], (taille, taille))
+
+        # 3. On affiche la nouvelle image (skin_redim) en la centrant
+        fenetre.blit(skin_redim, (int(dechet['x'] - taille // 2), int(dechet['y'] - taille // 2)))
+        # pygame.draw.circle(fenetre, (100, 255, 100), (int(dechet['x']), int(dechet['y'])), taille)
 
         if is_dragging:
             pygame.draw.line(fenetre, (255, 255, 255), POINT_ORIGINE, (int(dechet['x']), int(dechet['y'])), 2)
@@ -256,8 +275,15 @@ def lancer(T_ecran, dechet, plan,chemin_map):
             if anim.termine: animations.remove(anim)
 
             # Affichage du score total fixe
-        txt_total = police.render(f"Argent: {argent_total}€", True, (255, 215, 0))
+        txt_total = police.render(f"Argent: {0}€", True, (255, 215, 0))
         fenetre.blit(txt_total, (1650, 50))
         pygame.display.flip()
 
-lancer(T_ecran, dechet, plan3,"Images/mapLevel3.png" )
+ordure={
+    'nom' : "banane",
+    'image' : "Images/d_rouge.png",
+    'type' : "verte"
+
+}
+
+lancer(T_ecran, ordure, plan1,"Images/mapLevel1.png" )
