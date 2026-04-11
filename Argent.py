@@ -7,4 +7,4 @@ class Argent:
     def ajoute_argent(self, ajout):
         self.somme += ajout
         if self.somme < 0:
-            initialiser_argent(argent)
+            self.initialiser_argent()

@@ -1,4 +1,5 @@
 import pygame, random, time
+import Argent
 
 
 def jeu():
@@ -80,48 +81,6 @@ def jeu():
                 bouton.afficher()
         pygame.display.flip()
 
-        # if etat == "menu":
-        #     for bouton in menu.boutons:
-        #         if bouton.est_dessus(hit_box_souris):
-        #             etat = bouton.nom
-        # elif etat == "boutique":
-        #     for bouton in boutique.boutons:
-        #         if bouton.dessus:
-        #             if bouton.nom == "melange":
-        #                 boutique.changer_articles()
-        #             else:
-        #                 etat = bouton.nom
-        #                 retour.append("boutique")
-        #     for art in boutique.articles:
-        #         if art.bouton.dessus:
-        #                 etat = bouton.nom
-        #                 pygame.draw.rect(screen, (0,0,0), [0,0,750,750])
-        #                 art.bouton.dessus = False
-        #                 art.info()
-        #                 retour.append("boutique")
-        #                 if art.bouton_magasin.est_dessus(hit_box_souris):
-        #                     point = art.bouton_magasin
-        #                 elif art.bouton_acheter.est_dessus(hit_box_souris):
-        #                     point = art.bouton_acheter
-        #
-        # elif etat != "menu" and etat != "boutique":
-        #     if point.est_dessus(hit_box_souris):
-        #         etat = point.nom
-        #         retour = retour[:-1]
-        # if etat == "menu":
-        #     screen.blit(image_menu,(0,0))
-        #     for bouton in menu.boutons:
-        #         bouton.est_dessus(hit_box_souris)
-        #         bouton.afficher()
-        # elif etat == "boutique":
-        #     screen.blit(image_boutique,(0,0))
-        #     for bouton in boutique.boutons:
-        #         bouton.est_dessus(hit_box_souris)
-        #         bouton.afficher()
-        #     for art in boutique.articles[:8]:
-        #         art.bouton.est_dessus(hit_box_souris)
-        #         art.bouton.afficher()
-
 
 class Jouer:
     def __init__(self, screen):
@@ -130,7 +89,7 @@ class Jouer:
                                   True)
         self.bouton_reglage = Bouton(screen, pygame.image.load("reglage.png").convert(), "reglage", (700, 20), 30, 30,
                                      False, True)
-        self.boutons = [self.bouton_menu, self.bouton_reglage, self.bouton_menu]
+        self.boutons = [self.bouton_menu, self.bouton_reglage]
 
 
 class Menu:
