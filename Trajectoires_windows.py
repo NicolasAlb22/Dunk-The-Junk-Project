@@ -118,7 +118,7 @@ def actualiser_physique(obj, dt, h_limite, POINT_ORIGINE):
         obj['distance'] += 2.5 * dt
         obj['echelle'] = 1.0 / (1.0 + obj['distance'] * 0.2)
         if (obj['y'] > h_limite + 100 and obj['vy'] > 0) or obj['echelle'] < 0.15:
-            return -3
+            obj = reset_balle(obj, POINT_ORIGINE)
     return obj
 
 
