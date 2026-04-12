@@ -73,7 +73,9 @@ from pygame import mixer
 #Les bruitages
 pygame.mixer.init()
 v_sound = mixer.Sound("Music/csh.mp3")
+v_sound.set_volume(1)
 f_sound = mixer.Sound("Music/wrong.mp3")
+f_sound.set_volume(1)
 #---POUR ARGENT---#
 class ArgentAnime:
     def __init__(self, x, y):
