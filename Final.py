@@ -1,10 +1,10 @@
 import pygame, random, time, Trajectoires_windows
 from pygame import mixer
-
+T_ecran = (1920,1080)
 
 def jeu():
     pygame.init()
-    screen = pygame.display.set_mode((0,0))
+    screen = pygame.display.set_mode(T_ecran, pygame.FULLSCREEN)
     argent = Argent()
     menu = Menu(screen)
     boutique = Boutique(screen)
