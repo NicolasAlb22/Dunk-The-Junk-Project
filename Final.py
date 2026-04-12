@@ -9,17 +9,17 @@ def jeu():
     monde = Monde(screen)
     skin = Skin(screen)
     reglage = Reglage(screen)
-    liste_objets = {"verte" : [{"nom" : "d_rouge", "image" : "Images/d_rouge.png", "type" : "verte"}],
-                    "jaune" : [{"nom" : "", "image" : "", "type" : "jaune"}],
-                    "noire" : [{"nom" : "", "image" : "", "type" : "jaune"}]}
+    liste_objets = {"verte" : [{"nom" : "Bouteille en verre", "image" : "Images/bouteille_en_verre.png", "type" : "verte"}],
+                    "jaune" : [{"nom" : "Canette compressée", "image" : "Images/canette_compressée.png", "type" : "jaune"}],
+                    "noire" : [{"nom" : "d_rouge", "image" : "Images/d_rouge.png", "type" : "noire"}]}
     boutons = menu.boutons
     image_menu = pygame.transform.scale(pygame.image.load("Images/Menu.dtk.jpeg"), screen.get_size())
     image_boutique = pygame.transform.scale(pygame.image.load("Images/magasin.png"), screen.get_size())
     image_skin = pygame.image.load("Images/magasin.png").convert()
     image_article = pygame.image.load("Images/dechet.png").convert()
-    image_m1 = pygame.image.load("Images/dechet.png").convert()
-    image_m2 = pygame.image.load("Images/dechet.png").convert()
-    image_m3 = pygame.image.load("Images/dechet.png").convert()
+    image_m1 = "Images/mapLevel1.png"
+    image_m2 = "Images/mapLevel2.png"
+    image_m3 = "Images/mapLevel3.png"
 
     background = image_menu
     screen.blit(image_menu, (0, 0))
@@ -47,14 +47,14 @@ def jeu():
                             if art.prix <= argent.somme:
                                 argent.ajoute_argent(-art.prix)
                                 if art.type == "multi" :
-                                    liste_objets[art.type].append(
-                                        {"nom": art.nom, "image": "Images/" + art.nom + ".png", "type": "jaune"})
-                                    liste_objets[art.type].append(
-                                        {"nom": art.nom, "image": "Images/" + art.nom + ".png", "type": "noire"})
-                                    liste_objets[art.type].append(
-                                        {"nom": art.nom, "image": "Images/" + art.nom + ".png", "type": "verte"})
+                                    liste_objets["jaune"].append(
+                                        {"nom": art.nom, "image": art.img_txt, "type": "jaune"})
+                                    liste_objets["noire"].append(
+                                        {"nom": art.nom, "image": art.img_txt, "type": "noire"})
+                                    liste_objets["verte"].append(
+                                        {"nom": art.nom, "image": art.img_txt, "type": "verte"})
                                 else:
-                                    liste_objets[art.type].append({"nom" : art.nom, "image" : "Images/"+ art.nom +".png", "type" : "jaune"})
+                                    liste_objets[art.type].append({"nom" : art.nom, "image" : art.img_txt, "type" : "jaune"})
                             new_boutons = boutique.boutons
                             background = image_boutique
                         elif bouton.nom == 'article':
@@ -84,7 +84,16 @@ def jeu():
                                 background = image_m2
                             else:
                                 background = image_m3
-                            Trajectoires_windows.transition(background, argent, monde.bouton_menu, monde.bouton_reglage, liste_objets)
+                            monde.bouton_menu.changer_pos([monde.bouton_menu.pos[0],monde.bouton_menu.pos[1] + 200])
+                            monde.bouton_reglage.changer_pos([monde.bouton_reglage.pos[0], monde.bouton_reglage.pos[1] + 200])
+                            presse = Trajectoires_windows.transition(background, argent, [monde.bouton_menu, monde.bouton_reglage], liste_objets, screen)
+                            monde.bouton_menu.changer_pos([monde.bouton_menu.pos[0], monde.bouton_menu.pos[1] - 200])
+                            monde.bouton_reglage.changer_pos([monde.bouton_reglage.pos[0], monde.bouton_reglage.pos[1] - 200])
+                            if presse == "menu":
+                                new_boutons = menu.boutons
+                            else:
+                                new_boutons = reglage.boutons
+                            background = image_menu
 
                 boutons = new_boutons
 
@@ -171,52 +180,52 @@ class Boutique:
 
             {"nom": "Bouteille en verre", "image": pygame.image.load("Images/bouteille_en_verre.png").convert(),
              "pos": [50, 50], "prix": 80, "descr": "Ancienne bouteille, encore prête à voler en éclats.", "proba": 25,
-             "bonus": 15, "type": "vert", "img_txt" : ""},
+             "bonus": 15, "type": "vert", "img_txt" : "Images/bouteille_en_verre.png"},
 
             {"nom": "Sac poubelle", "image": pygame.image.load("Images/brique_de_lait.png").convert(), "pos": [50, 50],
              "prix": 40, "descr": "Rempli de mystères… et d’odeurs douteuses.", "proba": 35, "bonus": 8,
-             "type": "noir", "img_txt" : ""},
+             "type": "noir", "img_txt" : "Images/brique_de_lait.png"},
 
             {"nom": "Brique de lait", "image": pygame.image.load("Images/brique_de_lait.png").convert(), "pos": [50, 50],
              "prix": 100, "descr": "Vide, mais encore utile pour un bon tir.", "proba": 20, "bonus": 20,
-             "type": "jaune", "img_txt" : ""},
+             "type": "jaune", "img_txt" : "brique_de_lait.png"},
 
             {"nom": "Flacon toxique", "image": pygame.image.load("Images/flacon_toxique.png").convert(), "pos": [50, 50],
              "prix": 150, "descr": "Un liquide louche bouillonne à l’intérieur.", "proba": 15, "bonus": 30,
-             "type": "noir", "img_txt" : ""},
+             "type": "noir", "img_txt" : "Images/flacon_toxique.png"},
 
             {"nom": "Bocal ancien", "image": pygame.image.load("Images/bocal_ancien.png").convert(), "pos": [50, 50],
              "prix": 200, "descr": "Un vieux bocal solide, témoin d’un autre temps.", "proba": 12, "bonus": 40,
-             "type": "vert", "img_txt" : ""},
+             "type": "vert", "img_txt" : "Images/bocal_ancien.png"},
 
             {"nom": "Journal roulé", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 90,
-             "descr": "Les nouvelles d’hier, prêtes à être recyclées.", "proba": 22, "bonus": 18, "type": "jaune", "img_txt" : ""},
+             "descr": "Les nouvelles d’hier, prêtes à être recyclées.", "proba": 22, "bonus": 18, "type": "jaune", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Déchet compacté", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 130,
-             "descr": "Un bloc dense de déchets indéfinissables.", "proba": 18, "bonus": 22, "type": "noir", "img_txt" : ""},
+             "descr": "Un bloc dense de déchets indéfinissables.", "proba": 18, "bonus": 22, "type": "noir", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Verre fragile", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 250,
-             "descr": "Magnifique mais prêt à se briser au moindre choc.", "proba": 10, "bonus": 50, "type": "vert", "img_txt" : ""},
+             "descr": "Magnifique mais prêt à se briser au moindre choc.", "proba": 10, "bonus": 50, "type": "vert", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Pack recyclage ultime", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50],
              "prix": 400, "descr": "Un assemblage parfait de recyclage maîtrisé.", "proba": 5, "bonus": 60,
-             "type": "multi", "img_txt" : ""},
+             "type": "multi", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Boîte de conserve cabossée", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50],
              "prix": 70, "descr": "Elle a vécu… mais elle vole encore droit.", "proba": 28, "bonus": 12,
-             "type": "jaune"},
+             "type": "jaune", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Verre fissuré", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 140,
-             "descr": "Une simple erreur et il explose en morceaux.", "proba": 17, "bonus": 28, "type": "vert"},
+             "descr": "Une simple erreur et il explose en morceaux.", "proba": 17, "bonus": 28, "type": "vert", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Restes alimentaires", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50],
-             "prix": 60, "descr": "Ça sent mauvais… mais c’est efficace.", "proba": 32, "bonus": 9, "type": "noir"},
+             "prix": 60, "descr": "Ça sent mauvais… mais c’est efficace.", "proba": 32, "bonus": 9, "type": "noir", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Carton plié", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 110,
-             "descr": "Léger, précis, parfait pour viser loin.", "proba": 21, "bonus": 19, "type": "jaune"},
+             "descr": "Léger, précis, parfait pour viser loin.", "proba": 21, "bonus": 19, "type": "jaune", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Bouteille cassée", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 300,
-             "descr": "Dangereuse, mais redoutablement efficace.", "proba": 9, "bonus": 55, "type": "vert"}
+             "descr": "Dangereuse, mais redoutablement efficace.", "proba": 9, "bonus": 55, "type": "vert", "img_txt" : "Images/vendu.png"}
         ]
         self.articles = [Article(screen, bis[i]) for i in range(len(bis))]
         self.changer_articles()

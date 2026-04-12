@@ -1,47 +1,42 @@
-import pygame
+import pygame, random
 from pygame.locals import *
 import math
+import choix_plan
 
-# --- INITIALISATION ---
-pygame.init()
-# --- PARAMÈTRES ---
-T_ecran = (1920, 1080)
 
-# is_dragging = False
-def coefres (T_ecran : tuple, resact : tuple, score : bool) :
-    print()
-    return pygame.Rect((resact[0]/1000)*T_ecran[0], (resact[1]/750)*T_ecran[1], (resact[2]/1000)*T_ecran[0], (resact[3]*T_ecran[1]/(750*(3* score+1))))
+# def coefres (T_ecran : tuple, resact : tuple, score : bool) :
+#     return pygame.Rect((resact[0]/1000)*T_ecran[0], (resact[1]/750)*T_ecran[1], (resact[2]/1000)*T_ecran[0], (resact[3]*T_ecran[1]/(750*(3* score+1))))
 
 
 # --- DÉFINITION DES ZONES (Hitboxes) ---
 # Ajoute ici tous les objets de l'image de Nicola
 
 
-z1 = [
-    {"nom": "jaune", "rect": coefres(T_ecran,(390, 420, 50, 15),True), "prof": 0.75, "score": True},#0
-    {"nom": "verte", "rect": coefres(T_ecran,(210, 394, 50, 15),True), "prof": 0.75, "score": True},#1
-    {"nom": "noire",   "rect": coefres(T_ecran,(560, 391, 50, 15),True) , "prof": 0.75, "score": True}, #2
-    {"nom": "tele",    "rect": coefres(T_ecran,(365, 290, 70, 70),False) , "prof": 0.75, "score": False},#3
-    {"nom": "cube_bleu",    "rect": coefres(T_ecran,(0, 210, 80, 130),False) , "prof": 0.75, "score": False},#4
-    {"nom": "cube_gris",    "rect": coefres(T_ecran,(0, 340, 140, 260),False) , "prof": 0.75, "score": False},#5
-    {"nom": "objet_marron",    "rect": coefres(T_ecran,(633, 402, 170, 50) , False) , "prof": 0.75, "score": False},#6
-    {"nom": "sol1", "rect": coefres(T_ecran,(0, 500, T_ecran[0], 100),False), "prof": 0.75, "score": False},#7
-    {"nom": "sol3", "rect": coefres(T_ecran,(0, 450, T_ecran[0], 100),False), "prof": 0.74, "score": False},#8
-    {"nom": "sol2", "rect": coefres(T_ecran,(0, 470, T_ecran[0], 100),False), "prof": 0.75, "score": False},#9
-    {"nom": "coin_vertdroit", "rect": coefres(T_ecran,(200, 390, 10, 100),False), "prof": 0.75, "score": False},#10
-    {"nom": "coin_vertdroit", "rect": coefres(T_ecran,(260, 390, 10, 100),False), "prof": 0.75, "score": False},#11
-    {"nom": "coin_verttop", "rect": coefres(T_ecran,(200, 330, 155,10 ),False), "prof": 0.75, "score": False},#12
-    {"nom": "coin_noirgauche", "rect": coefres(T_ecran,(550, 391, 10, 100),False), "prof": 0.75, "score": False},#13
-    {"nom": "coin_noirdroit", "rect": coefres(T_ecran,(610, 391, 10, 100),False), "prof": 0.75, "score": False},#14
-    {"nom": "coin_noirtop", "rect": coefres(T_ecran,(550, 380, 70, 10),False), "prof": 0.75, "score": False},#15
-    {"nom": "coin_jaunegauche", "rect": coefres(T_ecran,(380, 420, 10, 100),False), "prof": 0.75, "score": False},#16
-    {"nom": "coin_jaunedroit", "rect": coefres(T_ecran,(450, 420, 10, 100),False), "prof": 0.75, "score": False},#17
-    {"nom": "pizza", "rect": coefres(T_ecran,(280, 305, 40, 30),False), "prof": 0.75, "score": False}#18
-
-
-
-]
-plan1 = [[z1[0],  z1[4], z1[5], z1[7]], [z1[1], z1[2],z1[9], z1[10],z1[11],z1[4], z1[5], z1[13],z1[14],z1[16],z1[17]], [z1[3],z1[6],z1[8],z1[4], z1[5],z1[12], z1[9], z1[10],z1[13],z1[14],z1[15],z1[16],z1[17],z1[18]]]
+# z1 = [
+#     {"nom": "jaune", "rect": coefres(T_ecran,(390, 420, 50, 15),True), "prof": 0.75, "score": True},#0
+#     {"nom": "verte", "rect": coefres(T_ecran,(210, 394, 50, 15),True), "prof": 0.75, "score": True},#1
+#     {"nom": "noire",   "rect": coefres(T_ecran,(560, 391, 50, 15),True) , "prof": 0.75, "score": True}, #2
+#     {"nom": "tele",    "rect": coefres(T_ecran,(365, 290, 70, 70),False) , "prof": 0.75, "score": False},#3
+#     {"nom": "cube_bleu",    "rect": coefres(T_ecran,(0, 210, 80, 130),False) , "prof": 0.75, "score": False},#4
+#     {"nom": "cube_gris",    "rect": coefres(T_ecran,(0, 340, 140, 260),False) , "prof": 0.75, "score": False},#5
+#     {"nom": "objet_marron",    "rect": coefres(T_ecran,(633, 402, 170, 50) , False) , "prof": 0.75, "score": False},#6
+#     {"nom": "sol1", "rect": coefres(T_ecran,(0, 500, T_ecran[0], 100),False), "prof": 0.75, "score": False},#7
+#     {"nom": "sol3", "rect": coefres(T_ecran,(0, 450, T_ecran[0], 100),False), "prof": 0.74, "score": False},#8
+#     {"nom": "sol2", "rect": coefres(T_ecran,(0, 470, T_ecran[0], 100),False), "prof": 0.75, "score": False},#9
+#     {"nom": "coin_vertdroit", "rect": coefres(T_ecran,(200, 390, 10, 100),False), "prof": 0.75, "score": False},#10
+#     {"nom": "coin_vertdroit", "rect": coefres(T_ecran,(260, 390, 10, 100),False), "prof": 0.75, "score": False},#11
+#     {"nom": "coin_verttop", "rect": coefres(T_ecran,(200, 330, 155,10 ),False), "prof": 0.75, "score": False},#12
+#     {"nom": "coin_noirgauche", "rect": coefres(T_ecran,(550, 391, 10, 100),False), "prof": 0.75, "score": False},#13
+#     {"nom": "coin_noirdroit", "rect": coefres(T_ecran,(610, 391, 10, 100),False), "prof": 0.75, "score": False},#14
+#     {"nom": "coin_noirtop", "rect": coefres(T_ecran,(550, 380, 70, 10),False), "prof": 0.75, "score": False},#15
+#     {"nom": "coin_jaunegauche", "rect": coefres(T_ecran,(380, 420, 10, 100),False), "prof": 0.75, "score": False},#16
+#     {"nom": "coin_jaunedroit", "rect": coefres(T_ecran,(450, 420, 10, 100),False), "prof": 0.75, "score": False},#17
+#     {"nom": "pizza", "rect": coefres(T_ecran,(280, 305, 40, 30),False), "prof": 0.75, "score": False}#18
+#
+#
+#
+# ]
+# plan1 = [[z1[0],  z1[4], z1[5], z1[7]], [z1[1], z1[2],z1[9], z1[10],z1[11],z1[4], z1[5], z1[13],z1[14],z1[16],z1[17]], [z1[3],z1[6],z1[8],z1[4], z1[5],z1[12], z1[9], z1[10],z1[13],z1[14],z1[15],z1[16],z1[17],z1[18]]]
 
 
 # z2=[
@@ -77,8 +72,8 @@ plan1 = [[z1[0],  z1[4], z1[5], z1[7]], [z1[1], z1[2],z1[9], z1[10],z1[11],z1[4]
 class ArgentAnime:
     def __init__(self, x, y):
         self.x, self.y = x, y
-        self.cible_x, self.cible_y = 1650, 50 # Coin haut-droite
-        self.vitesse = 2000
+        self.cible_x, self.cible_y = 1410, 45 # Coin haut-droite
+        self.vitesse = 1000
         self.termine = False
 
     def update(self, dt):
@@ -143,35 +138,35 @@ def verifier_tous_les_impacts(obj_balle, liste_des_objets):
 
 
 # --- BOUCLE PRINCIPALE ---
-def lancer(T_ecran, ordure, plan,chemin_map):
-    fenetre = pygame.display.set_mode(T_ecran, pygame.FULLSCREEN)
+def lancer(fenetre, dico, plan, image, argent, boutons):
     largeur, hauteur = fenetre.get_size()
-    is_dragging = False
-    dechet = {
-        'x': 0, 'y': 0,
-        'vx': 0, 'vy': 0, 'distance': 0, 'echelle': 1.0, 'en_vol': False,
-        'type': ordure['type'], 'image': pygame.transform.scale(pygame.image.load(ordure['image']).convert_alpha(), (60, 60)),
-    }
     POINT_ORIGINE = (largeur // 2, hauteur - 200)
-    dechet['x'] = POINT_ORIGINE[0]
-    dechet['y'] = POINT_ORIGINE[1]
+    is_dragging = False
+    dechet = initialiser_dechet(dico, POINT_ORIGINE)
+    img = pygame.image.load(image).convert_alpha()
     horloge = pygame.time.Clock()
     fps = 60
-    img = pygame.image.load(chemin_map).convert()
     img = pygame.transform.scale(img, (largeur,hauteur))
     animations = []
     police = pygame.font.SysFont("Arial", 40, bold=True)
     temps_vol = 0
-
     while True:
         fenetre.blit(img, [0, 0])
         dt = horloge.tick(fps) / 1000.0
         mouse_pos = pygame.mouse.get_pos()
-
+        hit_box_souris = pygame.Rect(pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1], 10, 15)
         for event in pygame.event.get():
+            for bouton in boutons:
+                bouton.est_dessus(hit_box_souris)
             if event.type == QUIT or (event.type == KEYDOWN and event.key == K_ESCAPE):
                 pygame.quit()
             if event.type == MOUSEBUTTONDOWN:
+                for bouton in boutons:
+                    if bouton.dessus:
+                        if bouton.nom == 'menu':
+                            return "menu"
+                        else:
+                            return "reglage"
                 if not dechet['en_vol'] and math.hypot(event.pos[0] - dechet['x'], event.pos[1] - dechet['y']) < 60:
                     is_dragging = True
             if event.type == MOUSEBUTTONUP and is_dragging:
@@ -189,12 +184,12 @@ def lancer(T_ecran, ordure, plan,chemin_map):
                         lst=plan[2]
 
                 else:
-                    print(-3)
-                    # ArgentAnime(dechet['x'], dechet['y'].update(dt))
-                    # txt_gain = police.render("-3€", True, (255, 215, 0))
-                    # fenetre.blit(txt_gain, (anim.x, anim.y))
-                    # if anim.termine: animations.remove(anim)
-                    return -3
+                    ArgentAnime(dechet['x'], dechet['y'].update(dt))
+                    txt_gain = police.render("-3€", True, (255, 215, 0))
+                    fenetre.blit(txt_gain, (anim.x, anim.y))
+                    if anim.termine: animations.remove(anim)
+                    reset_balle(dechet, POINT_ORIGINE)
+                    dechet = initialiser_dechet(dico, POINT_ORIGINE)
 
         if is_dragging:
             dx_m, dy_m = mouse_pos[0] - POINT_ORIGINE[0], mouse_pos[1] - POINT_ORIGINE[1]
@@ -206,27 +201,17 @@ def lancer(T_ecran, ordure, plan,chemin_map):
                 dechet['x'] = POINT_ORIGINE[0] + math.cos(angle) * dist_visuelle
                 dechet['y'] = POINT_ORIGINE[1] + math.sin(angle) * dist_visuelle
 
-        bis = actualiser_physique(dechet, dt, hauteur, POINT_ORIGINE)
-        if bis ==-3:
-            print(-3)
-            # ArgentAnime(dechet['x'], dechet['y'].update(dt))
-            # txt_gain = police.render("-3€", True, (255, 215, 0))
-            # fenetre.blit(txt_gain, (anim.x, anim.y))
-            # if anim.termine: animations.remove(anim)
-            return -3
-        else:
-            dechet = bis
+        dechet = actualiser_physique(dechet, dt, hauteur, POINT_ORIGINE)
         # Si la balle est en vol, on augmente le compteur de temps
         if dechet['en_vol']:
             temps_vol += dt
             # Si plus de 8 secondes, on reset
-            if temps_vol > 6:
-                print(-3)
-                # ArgentAnime(dechet['x'], dechet['y'].update(dt))
-                # txt_gain = police.render("-3€", True, (255, 215, 0))
-                # fenetre.blit(txt_gain, (anim.x, anim.y))
-                # if anim.termine: animations.remove(anim)
-                return -3
+            if temps_vol > 4:
+                argent.ajoute_argent(-3)
+                temps_vol = 0
+                reset_balle(dechet, POINT_ORIGINE)
+                dechet = initialiser_dechet(dico, POINT_ORIGINE)
+
 
         else:
             # Si la balle n'est pas en vol (au repos), on remet le compteur à zéro
@@ -238,11 +223,12 @@ def lancer(T_ecran, ordure, plan,chemin_map):
             if impact:
                 if impact['score'] and dechet['vy'] > 0:
                     if dechet['type']== impact['nom'] :
-                        print("10")
-                        # animations.append(ArgentAnime(dechet['x'], dechet['y']))
-                        return 10
-                    print("-5")
-                    return -5
+                        ajout = 10
+                    else:
+                        ajout = -5
+                    reset_balle(dechet, POINT_ORIGINE)
+                    dechet = initialiser_dechet(dico, POINT_ORIGINE)
+                    animations.append(ArgentAnime(dechet['x'], dechet['y']))
 
                 else :
                     # --- REBOND FLUIDE ET PHSIQUE ---
@@ -298,20 +284,45 @@ def lancer(T_ecran, ordure, plan,chemin_map):
             dessiner_visee_pointillee(fenetre, (255, 255, 255), POINT_ORIGINE, (POINT_ORIGINE[0]-dechet['x'])*16, (POINT_ORIGINE[1]-dechet['y'])*16)
         for anim in animations[:]:
             anim.update(dt)
-            txt_gain = police.render("+10€", True, (255, 215, 0))
+            if ajout == 10:
+                txt = "+10€"
+            else:
+                txt = "-5€"
+            txt_gain = police.render(txt, True, (255, 215, 0))
             fenetre.blit(txt_gain, (anim.x, anim.y))
-            if anim.termine: animations.remove(anim)
+            if anim.termine:
+                animations.remove(anim)
+                if ajout == 10:
+                    argent.ajoute_argent(10)
+                else:
+                    argent.ajoute_argent(-5)
 
             # Affichage du score total fixe
-        txt_total = police.render(f"Argent: {0}€", True, (255, 215, 0))
-        fenetre.blit(txt_total, (1650, 50))
+        txt_total = police.render(f"Argent: {argent.somme}€", True, (255, 215, 0))
+        fenetre.blit(txt_total, (1300, 50))
+        for bouton in boutons:
+            bouton.afficher()
         pygame.display.flip()
 
-ordure={
-    'nom' : "banane",
-    'image' : "Images/d_rouge.png",
-    'type' : "verte"
 
-}
+def initialiser_dechet(dico, POINT_ORIGINE):
+    ordure = chosir_dechet(dico)
+    return {
+        'x': POINT_ORIGINE[0], 'y': POINT_ORIGINE[1],
+        'vx': 0, 'vy': 0, 'distance': 0, 'echelle': 1.0, 'en_vol': False,
+        'type': ordure['type'],
+        'image': pygame.transform.scale(pygame.image.load(ordure['image']).convert_alpha(), (60, 60)),
+    }
 
-lancer(T_ecran, ordure, plan1,"Images/mapLevel1.png" )
+def transition(image, argent, boutons, dico, fenetre):
+    plan = choix_plan.charg_donne_map(image)
+    return lancer(fenetre, dico, plan, image, argent, boutons)
+
+def chosir_dechet(dico):
+    tab = ["verte","jaune","noire"]
+    a = random.randint(0, 2)
+    choisi = dico[tab[a]]
+    b = random.randint(0, len(choisi)-1)
+    return choisi[b]
+
+# lancer(T_ecran, ordure, plan1,"Images/mapLevel1.png" )
