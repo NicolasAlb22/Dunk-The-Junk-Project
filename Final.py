@@ -13,10 +13,8 @@ def jeu():
     reglage = Reglage(screen)
     boutons = menu.boutons
     image_menu = pygame.transform.scale(pygame.image.load("Images/Menu.dtk.jpeg"), screen.get_size())
-    image_boutique = pygame.image.load("Images/magasin.png").convert()
-    image_reglage = pygame.image.load("Images/magasin.png").convert()
+    image_boutique = pygame.transform.scale(pygame.image.load("Images/magasin.png"), screen.get_size())
     image_skin = pygame.image.load("Images/magasin.png").convert()
-    image_monde = pygame.image.load("Images/magasin.png").convert()
     image_article = pygame.image.load("Images/dechet.png").convert()
     image_m1 = pygame.image.load("Images/dechet.png").convert()
     image_m2 = pygame.image.load("Images/dechet.png").convert()
@@ -102,7 +100,7 @@ class Menu:
                                    65, False)  # bas gauche
         self.bouton_personnaliser = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/sk.png"), (200, 65), ),"skin",(self.place.center[0] - 200//2, self.place.center[1]-20), 200,
                                    65, False) # bas milieu
-        self.bouton_magasin = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/boutique.png"), (200, 65), ),"magasin",(self.place.center[0] - 200//2, self.place.center[1]+60), 200,
+        self.bouton_magasin = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/boutique.png"), (200, 65), ),"boutique",(self.place.center[0] - 200//2, self.place.center[1]+60), 200,
                                    65, False) # bas droit
         image_vendu = pygame.image.load("Images/reglage.png").convert()
         self.bouton_reglage = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"reglage",(self.place.topright[0] - 250, self.place.topright[1]+35), 200,
@@ -160,8 +158,8 @@ class Boutique:
                                    65, False)
         self.bouton_reglage = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"reglage",(self.place.topright[0] - 250, self.place.topright[1]+35), 200,
                                    65, False)  # haut droit
-        self.bouton_melange = Bouton(screen, pygame.image.load("Images/d_rouge.png").convert(), "melange", (440, 55), 40,
-                                     40, False, True)  # haut droit
+        self.bouton_melange = Bouton(screen, pygame.image.load("Images/d_rouge.png").convert(), "melange", (self.place.center[0]-70, self.place.center[1]+300), 150,
+                                     100, False, True)  # haut droit
 
         # faire comme dans harry potter
         bis = [
