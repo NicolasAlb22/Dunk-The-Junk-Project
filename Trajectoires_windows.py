@@ -298,10 +298,10 @@ def lancer(fenetre, dico, plan, image, argent, boutons):
                 if ajout == 10:
                     argent.ajoute_argent(10)
                     mixer.music.load("Music/csh.mp3")
-                    mixer.play(1,3)
+                    mixer.music.play(1,3)
                 else:
                     mixer.music.load("Music/wrong.mp3")
-                    f.play(1,4)
+                    mixer.music.play(1,4)
                     argent.ajoute_argent(-5)
 
             # Affichage du score total fixe
