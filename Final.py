@@ -46,6 +46,7 @@ def jeu():
                             background = image_boutique
                         elif bouton.nom == 'melange':
                             boutique.changer_articles()
+                            new_boutons = boutique.boutons
                         elif bouton.nom == 'acheter':
                             if art.prix <= argent.somme:
                                 argent.ajoute_argent(-art.prix)
@@ -62,6 +63,7 @@ def jeu():
                             background = image_boutique
                         elif bouton.nom == 'article':
                             art = boutique.articles[i - 3] # -3 car reglage, melange et menu
+                            print(art.type)
                             new_boutons = art.boutons
                             background = image_article
 
@@ -193,11 +195,11 @@ class Boutique:
 
             {"nom": "Bouteille en verre", "image": pygame.image.load("Images/bouteille_en_verre.png").convert(),
              "pos": [50, 50], "prix": 80, "descr": "Ancienne bouteille, encore prête à voler en éclats.", "proba": 25,
-             "bonus": 15, "type": "vert", "img_txt" : "Images/bouteille_en_verre.png"},
+             "bonus": 15, "type": "verte", "img_txt" : "Images/bouteille_en_verre.png"},
 
             {"nom": "Sac poubelle", "image": pygame.image.load("Images/brique_de_lait.png").convert(), "pos": [50, 50],
              "prix": 40, "descr": "Rempli de mystères… et d’odeurs douteuses.", "proba": 35, "bonus": 8,
-             "type": "noir", "img_txt" : "Images/brique_de_lait.png"},
+             "type": "noire", "img_txt" : "Images/brique_de_lait.png"},
 
             {"nom": "Brique de lait", "image": pygame.image.load("Images/brique_de_lait.png").convert(), "pos": [50, 50],
              "prix": 100, "descr": "Vide, mais encore utile pour un bon tir.", "proba": 20, "bonus": 20,
@@ -205,20 +207,20 @@ class Boutique:
 
             {"nom": "Flacon toxique", "image": pygame.image.load("Images/flacon_toxique.png").convert(), "pos": [50, 50],
              "prix": 150, "descr": "Un liquide louche bouillonne à l’intérieur.", "proba": 15, "bonus": 30,
-             "type": "noir", "img_txt" : "Images/flacon_toxique.png"},
+             "type": "noire", "img_txt" : "Images/flacon_toxique.png"},
 
             {"nom": "Bocal ancien", "image": pygame.image.load("Images/bocal_ancien.png").convert(), "pos": [50, 50],
              "prix": 200, "descr": "Un vieux bocal solide, témoin d’un autre temps.", "proba": 12, "bonus": 40,
-             "type": "vert", "img_txt" : "Images/bocal_ancien.png"},
+             "type": "verte", "img_txt" : "Images/bocal_ancien.png"},
 
             {"nom": "Journal roulé", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 90,
              "descr": "Les nouvelles d’hier, prêtes à être recyclées.", "proba": 22, "bonus": 18, "type": "jaune", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Déchet compacté", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 130,
-             "descr": "Un bloc dense de déchets indéfinissables.", "proba": 18, "bonus": 22, "type": "noir", "img_txt" : "Images/vendu.png"},
+             "descr": "Un bloc dense de déchets indéfinissables.", "proba": 18, "bonus": 22, "type": "noire", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Verre fragile", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 250,
-             "descr": "Magnifique mais prêt à se briser au moindre choc.", "proba": 10, "bonus": 50, "type": "vert", "img_txt" : "Images/vendu.png"},
+             "descr": "Magnifique mais prêt à se briser au moindre choc.", "proba": 10, "bonus": 50, "type": "verte", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Pack recyclage ultime", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50],
              "prix": 400, "descr": "Un assemblage parfait de recyclage maîtrisé.", "proba": 5, "bonus": 60,
@@ -229,16 +231,16 @@ class Boutique:
              "type": "jaune", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Verre fissuré", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 140,
-             "descr": "Une simple erreur et il explose en morceaux.", "proba": 17, "bonus": 28, "type": "vert", "img_txt" : "Images/vendu.png"},
+             "descr": "Une simple erreur et il explose en morceaux.", "proba": 17, "bonus": 28, "type": "verte", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Restes alimentaires", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50],
-             "prix": 60, "descr": "Ça sent mauvais… mais c’est efficace.", "proba": 32, "bonus": 9, "type": "noir", "img_txt" : "Images/vendu.png"},
+             "prix": 60, "descr": "Ça sent mauvais… mais c’est efficace.", "proba": 32, "bonus": 9, "type": "noire", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Carton plié", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 110,
              "descr": "Léger, précis, parfait pour viser loin.", "proba": 21, "bonus": 19, "type": "jaune", "img_txt" : "Images/vendu.png"},
 
             {"nom": "Bouteille cassée", "image": pygame.image.load("Images/vendu.png").convert(), "pos": [50, 50], "prix": 300,
-             "descr": "Dangereuse, mais redoutablement efficace.", "proba": 9, "bonus": 55, "type": "vert", "img_txt" : "Images/vendu.png"}
+             "descr": "Dangereuse, mais redoutablement efficace.", "proba": 9, "bonus": 55, "type": "verte", "img_txt" : "Images/vendu.png"}
         ]
         self.articles = [Article(screen, bis[i]) for i in range(len(bis))]
         self.changer_articles()
