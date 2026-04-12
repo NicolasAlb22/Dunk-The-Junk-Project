@@ -22,7 +22,7 @@ def jeu():
     image_m1 = "Images/mapLevel1.png"
     image_m2 = "Images/mapLevel2.png"
     image_m3 = "Images/mapLevel3.png"
-
+    mixer.music.load("Music/dl.mp3")
     background = image_menu
     screen.blit(image_menu, (0, 0))
     s = 0
@@ -89,6 +89,7 @@ def jeu():
                             pygame.quit()
 
                         elif bouton.nom == 'm1' or bouton.nom == 'm2' or bouton.nom == 'm3':
+                            mixer.music.play()
                             if bouton.nom == 'm1':
                                 background = image_m1
                             elif bouton.nom == 'm2':
@@ -101,6 +102,7 @@ def jeu():
                             monde.bouton_menu.changer_pos([monde.bouton_menu.pos[0], monde.bouton_menu.pos[1] - 200])
                             monde.bouton_reglage.changer_pos([monde.bouton_reglage.pos[0], monde.bouton_reglage.pos[1] - 200])
                             if presse == "menu":
+                                mixer.music.stop()
                                 new_boutons = menu.boutons
                             else:
                                 new_boutons = reglage.boutons
