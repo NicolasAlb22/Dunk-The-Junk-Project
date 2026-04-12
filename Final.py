@@ -62,11 +62,14 @@ def jeu():
 
                         elif bouton.nom == 'monde':
                             new_boutons = monde.boutons
-                            background = image_monde
+                            background = image_menu
+
+                        elif bouton.nom == 'quitter':
+                            pygame.quit()
 
                         elif bouton.nom == 'm1' or bouton.nom == 'm2' or bouton.nom == 'm3':
                             if bouton.nom == 'm1':
-                                background = image_m1
+                                background = image_menu
                             elif bouton.nom == 'm2':
                                 background = image_m2
                             else:
@@ -104,7 +107,7 @@ class Menu:
         image_vendu = pygame.image.load("Images/reglage.png").convert()
         self.bouton_reglage = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"reglage",(self.place.topright[0] - 250, self.place.topright[1]+35), 200,
                                    65, False) # haut droit
-        self.bouton_quitter = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/quitter.png"), (200,65)), "", (self.place.center[0] - 200//2, self.place.center[1]+140),
+        self.bouton_quitter = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/quitter.png"), (200,65)), "quitter", (self.place.center[0] - 200//2, self.place.center[1]+140),
                                      200, 65, False)
         self.boutons = [self.bouton_monde, self.bouton_personnaliser, self.bouton_magasin, self.bouton_reglage, self.bouton_quitter]
 
@@ -114,13 +117,17 @@ class Menu:
 class Monde:
     def __init__(self, screen):
         # self.screen = screen
+        self.place = pygame.Rect(screen.get_rect())
         self.bouton_menu = Bouton(screen, pygame.image.load("Images/d_rouge.png").convert(), "menu", (660, 20), 30, 30, False,
                                   True)
         self.bouton_reglage = Bouton(screen, pygame.image.load("Images/paramètres.png").convert(), "reglage", (700, 20), 30, 30,
                                      False, True)
-        self.bouton_1 = 0
-        self.bouton_2 = 0
-        self.bouton_3 = 0
+        self.bouton_1 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/m1.png"), (200, 65), ),"m1",(self.place.center[0] - 200//2, self.place.center[1]-100), 200,
+                                   65, False)
+        self.bouton_2 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/m2.png"), (200, 65), ),"m2",(self.place.center[0] - 200//2, self.place.center[1]-20), 200,
+                                   65, False)
+        self.bouton_3 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/m3.png"), (200, 65), ),"m3",(self.place.center[0] - 200//2, self.place.center[1]+60), 200,
+                                   65, False)
         self.boutons = [self.bouton_menu, self.bouton_reglage, self.bouton_menu, self.bouton_1, self.bouton_2,
                         self.bouton_3]
 
