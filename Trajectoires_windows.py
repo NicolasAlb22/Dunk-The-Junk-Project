@@ -2,7 +2,6 @@ import pygame, random
 from pygame.locals import *
 import math
 import choix_plan
-from pygame import mixer
 
 
 # def coefres (T_ecran : tuple, resact : tuple, score : bool) :
@@ -71,8 +70,8 @@ from pygame import mixer
 # plan3 = [ [z3[6],z3[7]] , [z3[0],z3[9],z3[1]] , [z3[4],z3[11],z3[8],z3[10],z3[2],z3[3],z3[5]] ]
 
 #Les bruitages#
-v = pygame.mixer.Sound("Music/csh.mp3")
-f = pygame.mixer.Sound("Music/wrong.mp3")
+v = pygame.mixer.Sound(pygame.mixer.music.load("Music/csh.mp3"))
+f = pygame.mixer.Sound(pygame.mixer.music.load("Music/wrong.mp3"))
 #---POUR ARGENT---#
 class ArgentAnime:
     def __init__(self, x, y):
@@ -299,7 +298,7 @@ def lancer(fenetre, dico, plan, image, argent, boutons):
                 animations.remove(anim)
                 if ajout == 10:
                     argent.ajoute_argent(10)
-                    v.play(1,2)
+                    v.play(1,3)
                 else:
                     f.play(1,4)
                     argent.ajoute_argent(-5)
