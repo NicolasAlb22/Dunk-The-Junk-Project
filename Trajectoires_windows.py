@@ -207,7 +207,7 @@ def lancer(fenetre, dico, plan, image, argent, boutons):
         if dechet['en_vol']:
             temps_vol += dt
             # Si plus de 8 secondes, on reset
-            if (temps_vol > 4) or (obj['y'] > hauteur + 100 and obj['vy'] > 0) or obj['echelle'] < 0.15:
+            if (temps_vol > 4) or (dechet['y'] > hauteur + 100 and dechet['vy'] > 0) or dechet['echelle'] < 0.15:
                 argent.ajoute_argent(-3)
                 temps_vol = 0
                 reset_balle(dechet, POINT_ORIGINE)
