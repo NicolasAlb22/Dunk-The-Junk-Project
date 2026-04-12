@@ -1,4 +1,6 @@
 import pygame, random, time, Trajectoires_windows
+from pygame import mixer
+
 
 def jeu():
     pygame.init()
@@ -23,6 +25,7 @@ def jeu():
 
     background = image_menu
     screen.blit(image_menu, (0, 0))
+    s = 0
     while True:
         hit_box_souris = pygame.Rect(pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1], 10, 15)
         for event in pygame.event.get():
@@ -65,6 +68,14 @@ def jeu():
                         elif bouton.nom == 'reglage':
                             new_boutons = reglage.boutons
                             background = image_menu
+                        elif bouton.nom == 'son':
+                            s += 1
+                            if s%2 == 0:
+                                mixer.music.set_volume(0)
+                                bouton.image.set_alpha(128)
+                            else:
+                                mixer.music.set_volume(0.7)
+                                bouton.image.set_alpha(255)
 
                         elif bouton.nom == 'skin':
                             new_boutons = skin.boutons
@@ -149,7 +160,9 @@ class Reglage:
         self.place = pygame.Rect(screen.get_rect())
         self.bouton_menu = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/me.png"), (200, 65), ),"menu",(self.place.topright[0] - 250, self.place.topright[1]+35), 200,
                                    65, False)
-        self.boutons = [self.bouton_menu]
+        self.bouton_son = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/mus.png").convert_alpha(), (284, 201), ),"son",(self.place.center[0] - 284//2, self.place.center[1]-100), 284,
+                                   201, False)
+        self.boutons = [self.bouton_menu, self.bouton_son]
 
 
 class Boutique:
