@@ -1,6 +1,6 @@
 import pygame, random, time
 import Argent
-
+from pygame import mixer
 
 def jeu():
     pygame.init()
@@ -19,7 +19,8 @@ def jeu():
     image_m1 = pygame.image.load("Images/dechet.png").convert()
     image_m2 = pygame.image.load("Images/dechet.png").convert()
     image_m3 = pygame.image.load("Images/dechet.png").convert()
-
+    mixer.music.load("Music/dl.mp3")
+    mixer.music.set_volume(0.7)
     background = image_menu
     screen.blit(image_menu, (0, 0))
     while True:
@@ -36,6 +37,7 @@ def jeu():
                         if bouton.nom == 'menu':
                             new_boutons = menu.boutons
                             background = image_menu
+                            mixer.music.stop()
 
                         elif bouton.nom == 'boutique':
                             new_boutons = boutique.boutons
@@ -68,6 +70,7 @@ def jeu():
                         elif bouton.nom == 'm1' or bouton.nom == 'm2' or bouton.nom == 'm3':
                             if bouton.nom == 'm1':
                                 background = image_menu
+                                mixer.music.play()
                             elif bouton.nom == 'm2':
                                 background = image_m2
                             else:
