@@ -304,4 +304,4 @@ ordure={
 
 }
 
-lancer(T_ecran, ordure, plan1,"Images/mapLevel1.png",0 )
+lancer(T_ecran, ordure, plan3,"Images/mapLevel3.png",0 )
