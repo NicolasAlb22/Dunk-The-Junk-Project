@@ -2,6 +2,7 @@ import pygame, random
 from pygame.locals import *
 import math
 import choix_plan
+from pygame import mixer
 
 
 # def coefres (T_ecran : tuple, resact : tuple, score : bool) :
@@ -117,8 +118,8 @@ def actualiser_physique(obj, dt, h_limite, POINT_ORIGINE):
         obj['y'] += obj['vy'] * dt
         obj['distance'] += 2.5 * dt
         obj['echelle'] = 1.0 / (1.0 + obj['distance'] * 0.2)
-        if (obj['y'] > h_limite + 100 and obj['vy'] > 0) or obj['echelle'] < 0.15:
-            obj = reset_balle(obj, POINT_ORIGINE)
+        #if (obj['y'] > h_limite + 100 and obj['vy'] > 0) or obj['echelle'] < 0.15:
+        #    obj = reset_balle(obj, POINT_ORIGINE)
     return obj
 
 
@@ -206,7 +207,7 @@ def lancer(fenetre, dico, plan, image, argent, boutons):
         if dechet['en_vol']:
             temps_vol += dt
             # Si plus de 8 secondes, on reset
-            if temps_vol > 4:
+            if (temps_vol > 4) or (obj['y'] > hauteur + 100 and obj['vy'] > 0) or obj['echelle'] < 0.15:
                 argent.ajoute_argent(-3)
                 temps_vol = 0
                 reset_balle(dechet, POINT_ORIGINE)
