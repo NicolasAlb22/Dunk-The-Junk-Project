@@ -5,9 +5,9 @@ T_ecran = (1920,1080)
 def jeu():
     pygame.init()
     screen = pygame.display.set_mode(T_ecran, pygame.FULLSCREEN)
-    argent = Argent()
+    argent = Argent(screen)
     menu = Menu(screen)
-    boutique = Boutique(screen)
+    boutique = Boutique(screen, argent)
     monde = Monde(screen)
     skin = Skin(screen)
     reglage = Reglage(screen)
@@ -65,7 +65,7 @@ def jeu():
                             new_boutons = boutique.boutons
                             background = image_boutique
                         elif bouton.nom == 'article':
-                            art = boutique.articles[i - 3] # -3 car reglage, melange et menu
+                            art = boutique.articles[i - 4] # -4 car reglage, melange et menu et argent
                             new_boutons = art.boutons
                             background = image_article
 
@@ -181,16 +181,16 @@ class Reglage:
 
 
 class Boutique:
-    def __init__(self, screen):
+    def __init__(self, screen, argent):
         # self.screen = screen
         self.place = pygame.Rect(screen.get_rect())
-        self.bouton_menu = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/me.png"), (200, 65), ),"menu",(self.place.topright[0] - 250, self.place.topright[1]+115), 200,
+        self.bouton_menu = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/me.png"), (200, 65), ),"menu",(self.place.topright[0] - 250, self.place.topright[1]+160), 200,
                                    65, False)
-        self.bouton_reglage = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"reglage",(self.place.topright[0] - 250, self.place.topright[1]+35), 200,
+        self.bouton_reglage = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"reglage",(self.place.topright[0] - 250, self.place.topright[1]+85), 200,
                                    65, False)  # haut droit
-        self.bouton_melange = Bouton(screen, pygame.image.load("Images/d_rouge.png").convert(), "melange", (self.place.center[0]-70, self.place.center[1]+300), 150,
-                                     100, False, True)  # haut droit
-
+        self.bouton_melange = Bouton(screen, pygame.image.load("Images/actualiser.png").convert_alpha(), "melange", (self.place.center[0]-46, self.place.center[1]+284), 92,
+                                     68, False)  # haut droit
+        self.argent = argent
         # faire comme dans harry potter
         bis = [
             {"nom": "Canette compressée", "image": pygame.image.load("Images/canette_compressée.png").convert_alpha(),
@@ -246,11 +246,11 @@ class Boutique:
             # {"nom": "Bouteille cassée", "image": pygame.image.load("Images/vendu.png").convert_alpha(), "pos": [50, 50], "prix": 300,
             #  "descr": "Dangereuse, mais redoutablement efficace.", "proba": 9, "bonus": 55, "type": "verte", "img_txt" : "Images/vendu.png"}
         ]
-        self.articles = [Article(screen, bis[i]) for i in range(len(bis))]
+        self.articles = [Article(screen, bis[i], argent) for i in range(len(bis))]
         self.changer_articles()
 
     def changer_articles(self):
-        self.boutons = [self.bouton_reglage, self.bouton_melange, self.bouton_menu]
+        self.boutons = [self.bouton_reglage, self.bouton_melange, self.bouton_menu, self.argent]
         random.shuffle(self.articles)
         for i in range(8):
             self.articles[i].bouton.changer_pos([(i % 4 + 1) * 248 + 52, (i // 4 + 1) * 215 + 80])
@@ -341,7 +341,7 @@ class Bouton:
 
 
 class Article():
-    def __init__(self, screen, dico: dict):
+    def __init__(self, screen, dico: dict, argent):
         """
         {"nom" : nom, "image" : image, "pos" : pos, "prix" : prix, "descr" : descr, "proba" : proba, "bonus" : bonus, "type" : type}
         """
@@ -354,11 +354,12 @@ class Article():
         self.proba = dico['proba']
         self.bonus = dico['bonus']
         self.type = dico['type']
+        self.argent = argent
         self.bouton_acheter = Bouton(screen, pygame.image.load("Images/buy.png").convert_alpha(), "acheter", [660, 570], 300, 100,
                                      False)
         self.bouton_boutique = Bouton(screen, pygame.image.load("Images/boutique.png").convert_alpha(), "boutique", [600, 700], 400,
                                       110, False)
-        self.boutons = [self.bouton_acheter, self.bouton_boutique, self]  # car quand on va faire self.afficher ça va appeler la fonction même si à la base on veut juste afficher les boutons
+        self.boutons = [self.bouton_acheter, self.bouton_boutique, self.argent, self]  # car quand on va faire self.afficher ça va appeler la fonction même si à la base on veut juste afficher les boutons
         self.dessus = False  # bait
 
     def afficher(self):
@@ -372,8 +373,13 @@ class Article():
         return False
 
 class Argent:
-    def __init__(self):
+    def __init__(self, screen):
+        self.place = pygame.Rect(screen.get_rect())
+        self.pos = [self.place.topright[0] - 240, self.place.topright[1] + 20]
+        self.screen = screen
+        self.dessus = False
         self.initialiser_argent()
+
     def initialiser_argent(self):
         self.somme = 0
 
@@ -383,8 +389,8 @@ class Argent:
             self.initialiser_argent()
 
     def afficher(self):
-        police = pygame.font.SysFont('Verdana', 16, 6)
-        self.screen.blit(police.render(f" {'Type de poubelle : ' + self.type}", 1, (255, 255, 255)), [50, 500])
+        police = pygame.font.SysFont("Arial", 40, bold=True)
+        self.screen.blit(police.render(f"Argent: {self.somme}€", 1, (255, 215, 0)), self.pos)
 
     def est_dessus(self, h):  # bait
         return False
