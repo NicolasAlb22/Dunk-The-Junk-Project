@@ -224,7 +224,7 @@ class Boutique:
              "descr": "Les nouvelles d’hier, prêtes à être recyclées.", "proba": 22, "bonus": 18, "type": "jaune", "img_txt" : "Images/journal.png"},
 
             {"nom": "Pack recyclage ultime", "image": pygame.image.load("Images/recyclage_ultime.png").convert_alpha(), "pos": [50, 50],
-             "prix": 400, "descr": "Un assemblage parfait de recyclage qui peut correspondre à n'importe quelle poubelle .", "proba": 5, "bonus": 60,
+             "prix": 400, "descr": "Peut être jeté dans n'importe quelle poubelle", "proba": 5, "bonus": 60,
              "type": "multi", "img_txt" : "Images/recyclage_ultime.png"},
 
             {"nom": "Boîte de conserve cabossée", "image": pygame.image.load("Images/conserve.png").convert_alpha(), "pos": [50, 50],
@@ -357,7 +357,7 @@ class Article():
         self.dessus = False  # bait
 
     def afficher(self):
-        police = pygame.font.SysFont('Verdana', 30, 6)
+        police = pygame.font.SysFont('Verdana', 28, 5)
         self.screen.blit(pygame.transform.scale(self.bouton.image, (300, 300)), [650, 50])
         self.screen.blit(police.render(f" {'Prix : ' + str(self.prix)}", 1, (0,0,0)), [350, 370])
         self.screen.blit(police.render(f" {'Description : ' + str(self.descr)}", 1, (0,0,0)), [350, 420])
