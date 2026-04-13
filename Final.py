@@ -11,6 +11,7 @@ def jeu():
     monde = Monde(screen)
     skin = Skin(screen)
     reglage = Reglage(screen)
+    aide = Aide(screen)
     liste_objets = {"verte" : [{"nom" : "Bouteille en verre", "image" : "Images/bouteille_en_verre.png", "type" : "verte"}],
                     "jaune" : [{"nom" : "Canette compressée", "image" : "Images/canette_compressée.png", "type" : "jaune"}],
                     "noire" : [{"nom" : "d_rouge", "image" : "Images/d_rouge.png", "type" : "noire"}]}
@@ -89,6 +90,10 @@ def jeu():
                         elif bouton.nom == 'quitter':
                             pygame.quit()
 
+                        elif bouton.nom == 'aide':
+                            new_boutons = aide.boutons
+                            background = image_menu
+
                         elif bouton.nom == 'm1' or bouton.nom == 'm2' or bouton.nom == 'm3':
                             mixer.music.play()
                             if bouton.nom == 'm1':
@@ -132,9 +137,20 @@ class Menu:
                                    65, False) # haut droit
         self.bouton_quitter = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/quitter.png"), (200,65)), "quitter", (self.place.center[0] - 200//2, self.place.center[1]+140),
                                      200, 65, False)
-        self.boutons = [self.bouton_monde, self.bouton_personnaliser, self.bouton_magasin, self.bouton_reglage, self.bouton_quitter]
+        self.bouton_aide = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/Aide.png"), (200, 65), ),
+                                     "aide", (self.place.topright[0] - 250, self.place.topright[1] + 115), 200,
+                                     65, False)
+        self.boutons = [self.bouton_monde, self.bouton_personnaliser, self.bouton_magasin, self.bouton_reglage, self.bouton_quitter, self.bouton_aide]
 
 
+class Aide:
+    def __init__(self, screen):
+        self.place = pygame.Rect(screen.get_rect())
+        self.bouton_reglage = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"reglage", (self.place.topright[0] - 250, self.place.topright[1] + 35), 200,
+                                     65, False)
+        self.bouton_menu = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/me.png"), (200, 65), ),"menu",(self.place.topright[0] - 250, self.place.topright[1]+115), 200,
+                                   65, False)
+        self.boutons = [self.bouton_menu, self.bouton_reglage]
 
 
 class Monde:
@@ -145,6 +161,8 @@ class Monde:
                                    65, False)
         self.bouton_menu = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/me.png"), (200, 65), ),"menu",(self.place.topright[0] - 250, self.place.topright[1]+115), 200,
                                    65, False)
+        self.bouton_aide = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/Aide.png"), (200, 65), ),"aide", (self.place.topright[0] - 250, self.place.topright[1] + 185), 200,
+                                     65, False)
         self.bouton_1 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/m1.png"), (200, 65), ),"m1",(self.place.center[0] - 200//2, self.place.center[1]-100), 200,
                                    65, False)
         self.bouton_2 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/m2.png"), (200, 65), ),"m2",(self.place.center[0] - 200//2, self.place.center[1]-20), 200,
@@ -152,7 +170,7 @@ class Monde:
         self.bouton_3 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/m3.png"), (200, 65), ),"m3",(self.place.center[0] - 200//2, self.place.center[1]+60), 200,
                                    65, False)
         self.boutons = [self.bouton_menu, self.bouton_reglage, self.bouton_menu, self.bouton_1, self.bouton_2,
-                        self.bouton_3]
+                        self.bouton_3, self.bouton_aide]
 
 
 class Skin:
