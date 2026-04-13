@@ -19,7 +19,7 @@ def jeu():
     image_menu = pygame.transform.scale(pygame.image.load("Images/Menu.dtk.jpeg"), screen.get_size())
     image_boutique = pygame.transform.scale(pygame.image.load("Images/magasin.png"), screen.get_size())
     image_skin = pygame.transform.scale(pygame.image.load("Images/magasin.png").convert(), screen.get_size())
-    image_article = pygame.transform.scale(pygame.image.load("Images/porte_bloc.png").convert(), screen.get_size())
+    image_article = pygame.transform.scale(pygame.image.load("Images/fond_art.png").convert(), screen.get_size())
     image_m1 = "Images/mapLevel1.png"
     image_m2 = "Images/mapLevel2.png"
     image_m3 = "Images/mapLevel3.png"
@@ -59,7 +59,10 @@ def jeu():
                                     liste_objets["verte"].append(
                                         {"nom": art.nom, "image": art.img_txt, "type": "verte"})
                                 else:
-                                    liste_objets[art.type].append({"nom" : art.nom, "image" : art.img_txt, "type" : "jaune"})
+                                    liste_objets[art.type].append({"nom" : art.nom, "image" : art.img_txt, "type" : art.type})
+                            boutique.articles.remove(art)
+                            boutique.changer_articles()
+                            print(liste_objets)
                             new_boutons = boutique.boutons
                             background = image_boutique
                         elif bouton.nom == 'article':
@@ -218,7 +221,7 @@ class Boutique:
 
             {"nom": "Sac poubelle", "image": pygame.image.load("Images/sac_poubelle.png").convert_alpha(), "pos": [50, 50],
              "prix": 0, "descr": "Rempli de mystères… et d’odeurs douteuses.", "proba": 35, "bonus": 8,
-             "type": "noire", "img_txt" : "Images/brique_de_lait.png"},
+             "type": "noire", "img_txt" : "Images/sac_poubelle.png"},
 
             {"nom": "Brique de lait", "image": pygame.image.load("Images/brique_de_lait.png").convert_alpha(), "pos": [50, 50],
              "prix": 100, "descr": "Vide, mais encore utile pour un bon tir.", "proba": 20, "bonus": 20,
@@ -373,8 +376,7 @@ class Article():
                                      False)
         self.bouton_boutique = Bouton(screen, pygame.image.load("Images/boutique.png").convert_alpha(), "boutique", [600, 700], 400,
                                       110, False)
-        self.boutons = [self.bouton_acheter, self.bouton_boutique,
-                        self]  # car quand on va faire self.afficher ça va appeler la fonction même si à la base on veut juste afficher les boutons
+        self.boutons = [self.bouton_acheter, self.bouton_boutique, self]  # car quand on va faire self.afficher ça va appeler la fonction même si à la base on veut juste afficher les boutons
         self.dessus = False  # bait
 
     def afficher(self):
