@@ -118,7 +118,6 @@ def jeu():
                             background = image_menu
 
                 boutons = new_boutons
-
             screen.blit(background, (0, 0))
             for bouton in boutons:
                 bouton.afficher()
@@ -172,8 +171,7 @@ class Monde:
                                    65, False)
         self.bouton_3 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/m3.png"), (200, 65), ),"m3",(self.place.center[0] - 200//2, self.place.center[1]+60), 200,
                                    65, False)
-        self.boutons = [self.bouton_menu, self.bouton_reglage, self.bouton_menu, self.bouton_1, self.bouton_2,
-                        self.bouton_3, self.bouton_aide]
+        self.boutons = [self.bouton_menu, self.bouton_reglage, self.bouton_menu, self.bouton_1,self.bouton_2,self.bouton_3,self.bouton_aide]
 
 
 class Skin:
