@@ -271,10 +271,10 @@ def lancer(fenetre, dico, plan, image, argent, boutons):
         # fenetre.fill((50, 80, 120)) # Remplace par ton image de fond : fenetre.blit(image_fond, (0,0))
 
         # Dessin des hitboxes
-        for tab in plan:
-            for obj in tab:
-                couleur_box = (0, 255, 0) if obj['score'] else (255, 0, 0)
-                pygame.draw.rect(fenetre, couleur_box, obj['rect'], 2)
+        # for tab in plan:
+        #     for obj in tab:
+        #         couleur_box = (0, 255, 0) if obj['score'] else (255, 0, 0)
+        #         pygame.draw.rect(fenetre, couleur_box, obj['rect'], 2)
 
         # Dessin de la balle avec gestion simple de profondeur
         # 1. On calcule la taille (diamètre)

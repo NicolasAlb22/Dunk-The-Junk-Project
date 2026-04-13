@@ -132,9 +132,9 @@ class Bouton:
 
 def repere():
     pygame.init()
-    screen = pygame.display.set_mode((800, 600))
-    img = pygame.image.load("Images/mapLevel1.png").convert()
-    img=pygame.transform.scale(img, (800, 600))
+    screen = pygame.display.set_mode((1920,1080))
+    img = pygame.image.load("Images/magasin.png").convert()
+    img=pygame.transform.scale(img, screen.get_size())
     screen.blit(img, [0, 0])
     while True:
         for event in pygame.event.get():
