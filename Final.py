@@ -219,34 +219,25 @@ class Boutique:
              "prix": 200, "descr": "Un vieux bocal solide, témoin d’un autre temps.", "proba": 12, "bonus": 40,
              "type": "verte", "img_txt" : "Images/bocal_ancien.png"},
 
-            {"nom": "Journal roulé", "image": pygame.image.load("Images/vendu.png").convert_alpha(), "pos": [50, 50], "prix": 90,
-             "descr": "Les nouvelles d’hier, prêtes à être recyclées.", "proba": 22, "bonus": 18, "type": "jaune", "img_txt" : "Images/vendu.png"},
+            {"nom": "Journal roulé", "image": pygame.image.load("Images/journal.png").convert_alpha(), "pos": [50, 50], "prix": 90,
+             "descr": "Les nouvelles d’hier, prêtes à être recyclées.", "proba": 22, "bonus": 18, "type": "jaune", "img_txt" : "Images/journal.png"},
 
-            {"nom": "Déchet compacté", "image": pygame.image.load("Images/vendu.png").convert_alpha(), "pos": [50, 50], "prix": 130,
-             "descr": "Un bloc dense de déchets indéfinissables.", "proba": 18, "bonus": 22, "type": "noire", "img_txt" : "Images/vendu.png"},
+            {"nom": "Pack recyclage ultime", "image": pygame.image.load("Images/recyclage_ultime.png").convert_alpha(), "pos": [50, 50],
+             "prix": 400, "descr": "Un assemblage parfait de recyclage qui peut correspondre à n'importe quelle poubelle .", "proba": 5, "bonus": 60,
+             "type": "multi", "img_txt" : "Images/recyclage_ultime.png"},
 
-            {"nom": "Verre fragile", "image": pygame.image.load("Images/vendu.png").convert_alpha(), "pos": [50, 50], "prix": 250,
-             "descr": "Magnifique mais prêt à se briser au moindre choc.", "proba": 10, "bonus": 50, "type": "verte", "img_txt" : "Images/vendu.png"}
+            {"nom": "Boîte de conserve cabossée", "image": pygame.image.load("Images/conserve.png").convert_alpha(), "pos": [50, 50],
+             "prix": 70, "descr": "Elle a vécu… mais elle vole encore droit.", "proba": 28, "bonus": 12,
+             "type": "jaune", "img_txt" : "Images/conserve.png"},
 
-            # {"nom": "Pack recyclage ultime", "image": pygame.image.load("Images/vendu.png").convert_alpha(), "pos": [50, 50],
-            #  "prix": 400, "descr": "Un assemblage parfait de recyclage qui peut correspondre à n'importe quelle poubelle .", "proba": 5, "bonus": 60,
-            #  "type": "multi", "img_txt" : "Images/vendu.png"},
-            #
-            # {"nom": "Boîte de conserve cabossée", "image": pygame.image.load("Images/vendu.png").convert_alpha(), "pos": [50, 50],
-            #  "prix": 70, "descr": "Elle a vécu… mais elle vole encore droit.", "proba": 28, "bonus": 12,
-            #  "type": "jaune", "img_txt" : "Images/vendu.png"},
-            #
-            # {"nom": "Verre fissuré", "image": pygame.image.load("Images/vendu.png").convert_alpha(), "pos": [50, 50], "prix": 140,
-            #  "descr": "Une simple erreur et il explose en morceaux.", "proba": 17, "bonus": 28, "type": "verte", "img_txt" : "Images/vendu.png"},
-            #
-            # {"nom": "Restes alimentaires", "image": pygame.image.load("Images/vendu.png").convert_alpha(), "pos": [50, 50],
-            #  "prix": 60, "descr": "Ça sent mauvais… mais c’est efficace.", "proba": 32, "bonus": 9, "type": "noire", "img_txt" : "Images/vendu.png"},
-            #
-            # {"nom": "Carton plié", "image": pygame.image.load("Images/vendu.png").convert_alpha(), "pos": [50, 50], "prix": 110,
-            #  "descr": "Léger, précis, parfait pour viser loin.", "proba": 21, "bonus": 19, "type": "jaune", "img_txt" : "Images/vendu.png"},
-            #
-            # {"nom": "Bouteille cassée", "image": pygame.image.load("Images/vendu.png").convert_alpha(), "pos": [50, 50], "prix": 300,
-            #  "descr": "Dangereuse, mais redoutablement efficace.", "proba": 9, "bonus": 55, "type": "verte", "img_txt" : "Images/vendu.png"}
+            {"nom": "Verre fissuré", "image": pygame.image.load("Images/verre_fissure.png").convert_alpha(), "pos": [50, 50], "prix": 140,
+             "descr": "Une simple erreur et il explose en morceaux.", "proba": 17, "bonus": 28, "type": "verte", "img_txt" : "Images/verre_fissure.png"},
+
+            {"nom": "Restes alimentaires", "image": pygame.image.load("Images/restes.png").convert_alpha(), "pos": [50, 50],
+             "prix": 60, "descr": "Ça sent mauvais… mais c’est efficace.", "proba": 32, "bonus": 9, "type": "noire", "img_txt" : "Images/restes.png"},
+
+            {"nom": "Carton plié", "image": pygame.image.load("Images/carton_plie.png").convert_alpha(), "pos": [50, 50], "prix": 110,
+             "descr": "Léger, précis, parfait pour viser loin.", "proba": 21, "bonus": 19, "type": "jaune", "img_txt" : "Images/carton_plie.png"},
         ]
         self.articles = [Article(screen, bis[i], argent) for i in range(len(bis))]
         self.changer_articles()
