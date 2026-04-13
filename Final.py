@@ -25,8 +25,9 @@ def jeu():
     mixer.music.load("Music/dl.mp3")
     background = image_menu
     screen.blit(image_menu, (0, 0))
+    font1 = pygame.font.SysFont('Arial', 72)
+    aidet = font1.render("", True, (0, 0, 0))
     s = 0
-    img1 = 0
     while True:
         hit_box_souris = pygame.Rect(pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1], 10, 15)
         for event in pygame.event.get():
@@ -84,9 +85,9 @@ def jeu():
 
                         elif bouton.nom == 'aide':
                             new_boutons = aide.boutons
-                            background = image_skin
-                            font1 = pygame.font.SysFont('chalkduster.ttf', 72)
-                            img1 = font1.render('chalkduster.ttf', True, 'BLUE')
+                            background = image_menu
+                            aidet = font1.render(str(liste_objets.items()), True, (0,0,0))
+                            #screen.blit(img1, (20,20))
 
                         elif bouton.nom == 'monde':
                             new_boutons = monde.boutons
@@ -117,7 +118,7 @@ def jeu():
 
                 boutons = new_boutons
             screen.blit(background, (0, 0))
-
+            screen.blit(aidet, (200,200))
             for bouton in boutons:
                 bouton.afficher()
         pygame.display.flip()
