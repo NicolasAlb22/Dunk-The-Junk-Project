@@ -10,9 +10,11 @@ def jeu():
     boutique = Boutique(screen, argent)
     monde = Monde(screen)
     reglage = Reglage(screen)
+
     liste_objets = {"verte" : [{"nom" : "Bouteille en verre", "image" : "Images/bouteille_en_verre.png", "type" : "verte"}],
                     "jaune" : [{"nom" : "Canette compressée", "image" : "Images/canette_compressée.png", "type" : "jaune"}],
                     "noire" : [{"nom" : "d_rouge", "image" : "Images/d_rouge.png", "type" : "noire"}]}
+
     fleche = Fleche(screen)
     aide_traj = Aide_trajectoire(screen, fleche)
     aide_dechet = Aide_dechet(screen, liste_objets, fleche)
@@ -31,7 +33,9 @@ def jeu():
     screen.blit(image_menu, (0, 0))
     son = 0
     while True:
+
         hit_box_souris = pygame.Rect(pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1], 10, 15)
+
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 pygame.quit()
@@ -132,7 +136,6 @@ def jeu():
 
                 boutons = new_boutons
             screen.blit(background, (0, 0))
-            # screen.blit(aidet, (200,200))
             for bouton in boutons:
                 bouton.afficher()
         pygame.display.flip()
@@ -324,21 +327,13 @@ class Boutique:
         self.argent = argent
         # faire comme dans harry potter
         bis = [
-            {"nom": "Canette compressée", "image": pygame.image.load("Images/canette_compressée.png").convert_alpha(),
-             "pos": [50, 50], "prix": 50, "descr": "Une canette écrasée après un long combat contre la soif.",
-             "proba": 30, "bonus": 10, "type": "jaune", "img_txt" : "Images/canette_compressée.png"},
-
-            {"nom": "Bouteille en verre", "image": pygame.image.load("Images/bouteille_en_verre.png").convert_alpha(),
-             "pos": [50, 50], "prix": 80, "descr": "Ancienne bouteille, encore prête à voler en éclats.", "proba": 25,
-             "bonus": 15, "type": "verte", "img_txt" : "Images/bouteille_en_verre.png"},
-
             {"nom": "Sac poubelle", "image": pygame.image.load("Images/sac_poubelle.png").convert_alpha(), "pos": [50, 50],
              "prix": 0, "descr": "Rempli de mystères… et d’odeurs douteuses.", "proba": 35, "bonus": 8,
              "type": "noire", "img_txt" : "Images/sac_poubelle.png"},
 
             {"nom": "Brique de lait", "image": pygame.image.load("Images/brique_de_lait.png").convert_alpha(), "pos": [50, 50],
-             "prix": 100, "descr": "Vide, mais encore utile pour un bon tir.", "proba": 20, "bonus": 20,
-             "type": "jaune", "img_txt" : "brique_de_lait.png"},
+             "prix": 0, "descr": "Vide, mais encore utile pour un bon tir.", "proba": 20, "bonus": 20,
+             "type": "jaune", "img_txt" : "Images/brique_de_lait.png"},
 
             {"nom": "Flacon toxique", "image": pygame.image.load("Images/flacon_toxique.png").convert_alpha(), "pos": [50, 50],
              "prix": 150, "descr": "Un liquide louche bouillonne à l’intérieur.", "proba": 15, "bonus": 30,
@@ -377,8 +372,6 @@ class Boutique:
         for i in range(8):
             self.articles[i].bouton.changer_pos([(i % 4 + 1) * 248 + 52, (i // 4 + 1) * 215 + 80])
             self.boutons.append(self.articles[i].bouton)
-        # for i in range(8, len(self.articles)):
-        #     self.articles[i].bouton.changer_pos([None, None])
 
 
 class Bouton:
@@ -390,7 +383,7 @@ class Bouton:
         self.pos = pos
         self.image_gros = pygame.transform.scale(image, (larg + g1, long + g2))
         self.pos_gros = (pos[0] - g1 / 2, pos[1] - g2 / 2)
-        self.rec = pygame.Rect(pos[0], pos[1], larg, long)  # pour faire coli de rectangle
+        self.rec = pygame.Rect(pos[0], pos[1], larg, long) # pour faire coli de rectangle
         self.dessus = False
         self.montrer_nom = montrer_nom
         self.entoure = entoure

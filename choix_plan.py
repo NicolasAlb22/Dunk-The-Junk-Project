@@ -2,7 +2,7 @@ import pygame
 T_ecran = (1920, 1080)
 
 def coefres (T_ecran : tuple, resact : tuple, score : bool) :
-    return pygame.Rect((resact[0]/800)*T_ecran[0], (resact[1]/535)*T_ecran[1], (resact[2]/800)*T_ecran[0], (resact[3]*T_ecran[1]/(535*(3* score+1))))
+    return pygame.Rect((resact[0]/1000)*T_ecran[0], (resact[1]/750)*T_ecran[1], (resact[2]/1000)*T_ecran[0], (resact[3]*T_ecran[1]/(750*(3* score+1))))
 
 z1 = [
     {"nom": "jaune", "rect": coefres(T_ecran,(390, 420, 50, 15),True), "prof": 0.75, "score": True},#0
