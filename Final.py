@@ -198,9 +198,9 @@ class Aide:
                                    65, False)
         self.bouton_reglage = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"reglage",(self.place.topright[0] - 250, self.place.topright[1]+35), 200,
                                    65, False)
-        self.bouton_trajectoire = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"aide_trajectoire",(self.place.topleft[0], self.place.topleft[1]), 250,
+        self.bouton_trajectoire = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/traj.png"), (200, 65), ),"aide_trajectoire",(self.place.topleft[0], self.place.topleft[1]), 250,
                                    75, False, False, 0, 0)
-        self.bouton_dechet = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/conserve.png"), (200, 65), ),"aide_dechet",(self.place.topleft[0] + 250, self.place.topleft[1]), 250,
+        self.bouton_dechet = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/tri.png"), (200, 65), ),"aide_dechet",(self.place.topleft[0] + 250, self.place.topleft[1]), 250,
                                    75, False, False, 0, 0)
         self.lvl0 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/bouton1.png").convert_alpha(), (200, 65), ),"lvl0",fleche.pos[0], 75,
                                    75, False, False, 0, 0)
