@@ -1,4 +1,4 @@
-import pygame, random, time, Trajectoires_windows
+import pygame, random, Trajectoires_windows
 from pygame import mixer
 T_ecran = (1920,1080)
 
@@ -10,14 +10,18 @@ def jeu():
     boutique = Boutique(screen, argent)
     monde = Monde(screen)
     reglage = Reglage(screen)
-    aide = Aide(screen)
     liste_objets = {"verte" : [{"nom" : "Bouteille en verre", "image" : "Images/bouteille_en_verre.png", "type" : "verte"}],
                     "jaune" : [{"nom" : "Canette compressée", "image" : "Images/canette_compressée.png", "type" : "jaune"}],
                     "noire" : [{"nom" : "d_rouge", "image" : "Images/d_rouge.png", "type" : "noire"}]}
+    fleche = Fleche(screen)
+    aide_traj = Aide_trajectoire(screen, fleche)
+    aide_dechet = Aide_dechet(screen, liste_objets, fleche)
+    aide = Aide(screen, liste_objets, aide_traj, fleche)
     boutons = menu.boutons
+    new_boutons = menu.boutons
     image_menu = pygame.transform.scale(pygame.image.load("Images/Menu.dtk.jpeg"), screen.get_size())
     image_boutique = pygame.transform.scale(pygame.image.load("Images/magasin.png"), screen.get_size())
-    image_skin = pygame.transform.scale(pygame.image.load("Images/magasin.png").convert(), screen.get_size())
+    image_aide = pygame.transform.scale(pygame.image.load("Images/aide_back.png").convert(), screen.get_size())
     image_article = pygame.transform.scale(pygame.image.load("Images/fond_art.png").convert(), screen.get_size())
     image_m1 = "Images/mapLevel1.png"
     image_m2 = "Images/mapLevel2.png"
@@ -25,9 +29,7 @@ def jeu():
     mixer.music.load("Music/dl.mp3")
     background = image_menu
     screen.blit(image_menu, (0, 0))
-    font1 = pygame.font.SysFont('Arial', 72)
-    aidet = font1.render("", True, (0, 0, 0))
-    s = 0
+    son = 0
     while True:
         hit_box_souris = pygame.Rect(pygame.mouse.get_pos()[0], pygame.mouse.get_pos()[1], 10, 15)
         for event in pygame.event.get():
@@ -39,6 +41,7 @@ def jeu():
                 for i in range(len(boutons)):
                     bouton = boutons[i]
                     if bouton.dessus:
+                        fleche.change_point(0)
                         if bouton.nom == 'menu':
                             new_boutons = menu.boutons
                             background = image_menu
@@ -63,7 +66,6 @@ def jeu():
                                     liste_objets[art.type].append({"nom" : art.nom, "image" : art.img_txt, "type" : art.type})
                             boutique.articles.remove(art)
                             boutique.changer_articles()
-                            print(liste_objets)
                             new_boutons = boutique.boutons
                             background = image_boutique
                         elif bouton.nom == 'article':
@@ -75,8 +77,8 @@ def jeu():
                             new_boutons = reglage.boutons
                             background = image_menu
                         elif bouton.nom == 'son':
-                            s += 1
-                            if s%2 == 0:
+                            son += 1
+                            if son%2 == 0:
                                 mixer.music.set_volume(0)
                                 bouton.image.set_alpha(128)
                             else:
@@ -85,9 +87,21 @@ def jeu():
 
                         elif bouton.nom == 'aide':
                             new_boutons = aide.boutons
-                            background = image_menu
-                            aidet = font1.render(str(liste_objets.items()), True, (0,0,0))
-                            #screen.blit(img1, (20,20))
+                            background = image_aide
+                        elif bouton.nom == 'aide_trajectoire':
+                            aide.change_cat(aide_traj)
+                            new_boutons = aide.boutons
+                        elif bouton.nom == 'aide_dechet':
+                            aide.change_cat(aide_dechet)
+                            new_boutons = aide.boutons
+                        elif bouton.nom == 'lvl0':
+                            fleche.change_point(0)
+                        elif bouton.nom == 'lvl1':
+                            fleche.change_point(1)
+                        elif bouton.nom == 'lvl2':
+                            fleche.change_point(2)
+                        elif bouton.nom == 'lvl3':
+                            fleche.change_point(3)
 
                         elif bouton.nom == 'monde':
                             new_boutons = monde.boutons
@@ -118,7 +132,7 @@ def jeu():
 
                 boutons = new_boutons
             screen.blit(background, (0, 0))
-            screen.blit(aidet, (200,200))
+            # screen.blit(aidet, (200,200))
             for bouton in boutons:
                 bouton.afficher()
         pygame.display.flip()
@@ -128,16 +142,15 @@ class Menu:
     def __init__(self, screen):
         self.screen = screen
         self.place = pygame.Rect(self.screen.get_rect())
-        self.bouton_monde = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/play.png"), (200, 65), ),"monde",(self.place.center[0] - 200//2, self.place.center[1]-100), 200,
+        self.bouton_monde = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/play.png"), (200, 65), ),"monde",(self.place.center[0] - 200//2, self.place.center[1]-90), 200,
                                    65, False)  # bas gauche
-        self.bouton_aide = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/Aide.png"), (200, 65), ),"aide",(self.place.center[0] - 200//2, self.place.center[1]-20), 200,
-                                   65, False) # bas milieu
+        self.bouton_aide = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/Aide.png"), (200, 65), ),"aide",(self.place.center[0] - 220//2, self.place.center[1]-20), 220,
+                                   80, False) # bas milieu
         self.bouton_magasin = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/boutique.png"), (200, 65), ),"boutique",(self.place.center[0] - 200//2, self.place.center[1]+60), 200,
                                    65, False) # bas droit
-        image_vendu = pygame.image.load("Images/reglage.png").convert()
         self.bouton_reglage = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"reglage",(self.place.topright[0] - 250, self.place.topright[1]+35), 200,
                                    65, False) # haut droit
-        self.bouton_quitter = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/quitter.png"), (200,65)), "quitter", (self.place.center[0] - 200//2, self.place.center[1]+140),
+        self.bouton_quitter = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/quitter.png"), (200,65)), "quitter", (self.place.center[0] - 200//2, self.place.center[1]+135),
                                      200, 65, False)
         self.boutons = [self.bouton_monde, self.bouton_magasin, self.bouton_reglage, self.bouton_quitter, self.bouton_aide]
 
@@ -160,16 +173,131 @@ class Monde:
                                    65, False)
         self.boutons = [self.bouton_menu, self.bouton_reglage, self.bouton_menu, self.bouton_1,self.bouton_2,self.bouton_3,self.bouton_aide]
 
+class Fleche:
+    def __init__(self, screen):
+        self.place = pygame.Rect(screen.get_rect())
+        self.screen = screen
+        self.point = 0
+        self.pos = [(self.place.topleft[0], self.place.topleft[1]+100+100*i) for i in range(4)]
+
+    def change_point(self, point):
+        self.point = point
+
+    def afficher(self):
+        pass
 
 class Aide:
-    def __init__(self, screen):
+    def __init__(self, screen, dechet, traj, fleche):
         # self.screen = screen
+        self.fleche = fleche
         self.place = pygame.Rect(screen.get_rect())
         self.bouton_menu = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/me.png"), (200, 65), ),"menu",(self.place.topright[0] - 250, self.place.topright[1]+115), 200,
                                    65, False)
         self.bouton_reglage = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"reglage",(self.place.topright[0] - 250, self.place.topright[1]+35), 200,
                                    65, False)
-        self.boutons = [self.bouton_menu, self.bouton_reglage]
+        self.bouton_trajectoire = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/paramètres.png"), (200, 65), ),"aide_trajectoire",(self.place.topleft[0], self.place.topleft[1]), 250,
+                                   75, False, False, 0, 0)
+        self.bouton_dechet = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/conserve.png"), (200, 65), ),"aide_dechet",(self.place.topleft[0] + 250, self.place.topleft[1]), 250,
+                                   75, False, False, 0, 0)
+        self.lvl0 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/bouton1.png").convert_alpha(), (200, 65), ),"lvl0",fleche.pos[0], 75,
+                                   75, False, False, 0, 0)
+        self.lvl1 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/bouton2.png").convert_alpha(), (200, 65), ),"lvl1",fleche.pos[1], 75,
+                                   75, False, False, 0, 0)
+        self.lvl2 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/bouton3.png").convert_alpha(), (200, 65), ),"lvl2",fleche.pos[2], 75,
+                                   75, False, False, 0, 0)
+        self.lvl3 = Bouton(screen, pygame.transform.scale(pygame.image.load("Images/bouton4.png").convert_alpha(), (200, 65), ),"lvl3",fleche.pos[3], 75,
+                                   75, False, False, 0, 0)
+        self.traj = traj
+        self.dechet = dechet
+        self.cat = traj
+        self.initialiser_boutons()
+
+    def initialiser_boutons(self):
+        self.boutons = [self.bouton_menu, self.bouton_reglage, self.bouton_trajectoire, self.bouton_dechet, self.lvl0, self.lvl1, self.lvl2, self.lvl3] + self.cat.boutons
+    def change_cat(self, new):
+        if self.cat != new:
+            self.cat = new
+            self.fleche.point = 0
+            self.initialiser_boutons()
+
+class Aide_trajectoire():
+    def __init__(self, screen, fleche):
+        self.screen = screen
+        self.fleche = fleche
+        self.dessus = False
+        self.boutons = [self]  # bait
+        self.police = pygame.font.SysFont("Arial", 40, bold=True)
+        self.img0 = pygame.transform.scale(pygame.image.load("Images/d_rouge.png").convert_alpha(), (700, 700))
+        self.img1 = pygame.transform.scale(pygame.image.load("Images/carton_plie.png").convert_alpha(), (700, 700))
+        self.img2 = pygame.transform.scale(pygame.image.load("Images/journal.png").convert_alpha(), (700, 700))
+
+    def afficher(self):
+        if self.fleche.point == 0:
+            txts = ["Comment viser ?", "", "Plus la poubelle semble loin dans l'image -> Plus tu dois viser haut et fort !", "", "Exemples :", "", "2 : tir faible", "3 : tir moyen", "4 : tir puissant"]
+            y = 125
+            for i in range(len(txts)):
+                txt = txts[i]
+                self.screen.blit(self.police.render(txt, True, (255,255,255)), (125, y+i*70))
+        elif self.fleche.point == 1:
+            txts = ["Tir faible :", "", "- Ce tir n'atteint que les obstacles proches.", "- Il ne peut pas y avoir de contact avec", "les obstacles situés à moyenne portée", "ou trop lointains.", "", "Exemple : poubelle ..."]
+            y = 165
+            self.screen.blit(self.img0, (125, 125))
+            for i in range(len(txts)):
+                txt = txts[i]
+                self.screen.blit(self.police.render(txt, True, (255, 255, 255)), (820, y + i * 70))
+        elif self.fleche.point == 2:
+            txts = ["Tir moyen :", "", "- Ce tir n'atteint que les obstacles", "à moyenne portée.", "- Il ne peut pas y avoir de contact avec", "les obstacles trop lointains", "ou trop proches.", "", "Exemple : poubelle ..."]
+            y = 165
+            self.screen.blit(self.img1, (125, 125))
+            for i in range(len(txts)):
+                txt = txts[i]
+                self.screen.blit(self.police.render(txt, True, (255, 255, 255)), (820, y + i * 70))
+        else:
+            txts = ["Tir puissant :", "", "- Ce tir n'atteint que les obstacles lointains.", "- Il ne peut pas y avoir de contact avec", "les obstacles proches ou situés", "à moyenne portée.", "", "Exemple : poubelle ..."]
+            y = 165
+            self.screen.blit(self.img2, (125, 125))
+            for i in range(len(txts)):
+                txt = txts[i]
+                self.screen.blit(self.police.render(txt, True, (255, 255, 255)), (820, y + i * 70))
+
+    def est_dessus(self, h):
+        return False
+
+class Aide_dechet():
+    def __init__(self, screen, liste_objets, fleche):
+        self.screen = screen
+        self.liste = liste_objets
+        self.fleche = fleche
+        self.dessus = False
+        self.boutons = [self] #bait
+        self.police = pygame.font.SysFont("Arial", 40, bold=True)
+
+    def afficher(self):
+        if self.fleche.point == 0:
+            txts = ["Comment gagner de l'argent ?", "", "- Si tu tires dans la poubelle correspondante à ton déchet -> Tu gagnes de l'argent ! (10 €)", "- Si tu tires dans la mauvaise poubelle -> Tu perds de l'argent... (5 €)", "- Si tu rates les poubelles -> Tu perds de l'argent... (3 €)", "", "Types de poubelles pour chaque déchet :", "", "2 : poubelle noire", "3 : poubelle verte", "4 : poubelle jaune"]
+            y = 125
+            for i in range(len(txts)):
+                txt = txts[i]
+                self.screen.blit(self.police.render(txt, True, (255, 255, 255)), (125, y + i * 60))
+        else:
+            if self.fleche.point == 1:
+                txt = "Poubelle noire :"
+            elif self.fleche.point == 2:
+                txt = "Poubelle verte :"
+            else:
+                txt = "Poubelle jaune :"
+            self.screen.blit(self.police.render(txt, True, (255, 255, 255)), (175, 125))
+            x = 125
+            y = 250
+            for art in self.liste[txt[9:14]]:
+                img = pygame.transform.scale(pygame.image.load(art["image"]).convert_alpha(), (250, 250))
+                self.screen.blit(img, (x, y))
+                x += 275
+                if x > 1670:
+                    x=125
+                    y+=275
+    def est_dessus(self, h):
+        return False
 
 
 class Reglage:
