@@ -230,9 +230,9 @@ class Aide_trajectoire():
         self.dessus = False
         self.boutons = [self]  # bait
         self.police = pygame.font.SysFont("Arial", 40, bold=True)
-        self.img0 = pygame.transform.scale(pygame.image.load("Images/d_rouge.png").convert_alpha(), (700, 700))
-        self.img1 = pygame.transform.scale(pygame.image.load("Images/carton_plie.png").convert_alpha(), (700, 700))
-        self.img2 = pygame.transform.scale(pygame.image.load("Images/journal.png").convert_alpha(), (700, 700))
+        # self.img0 = pygame.transform.scale(pygame.image.load("Images/d_rouge.png").convert_alpha(), (700, 700))
+        # self.img1 = pygame.transform.scale(pygame.image.load("Images/carton_plie.png").convert_alpha(), (700, 700))
+        # self.img2 = pygame.transform.scale(pygame.image.load("Images/journal.png").convert_alpha(), (700, 700))
 
     def afficher(self):
         if self.fleche.point == 0:
@@ -244,24 +244,24 @@ class Aide_trajectoire():
         elif self.fleche.point == 1:
             txts = ["Tir faible :", "", "- Ce tir n'atteint que les obstacles proches.", "- Il ne peut pas y avoir de contact avec", "les obstacles situés à moyenne portée", "ou trop lointains.", "", "Exemple : poubelle ..."]
             y = 165
-            self.screen.blit(self.img0, (125, 125))
+            # self.screen.blit(self.img0, (125, 125))
             for i in range(len(txts)):
                 txt = txts[i]
-                self.screen.blit(self.police.render(txt, True, (255, 255, 255)), (820, y + i * 70))
+                self.screen.blit(self.police.render(txt, True, (255, 255, 255)), (125, y + i * 70))
         elif self.fleche.point == 2:
             txts = ["Tir moyen :", "", "- Ce tir n'atteint que les obstacles", "à moyenne portée.", "- Il ne peut pas y avoir de contact avec", "les obstacles trop lointains", "ou trop proches.", "", "Exemple : poubelle ..."]
             y = 165
-            self.screen.blit(self.img1, (125, 125))
+            # self.screen.blit(self.img1, (125, 125))
             for i in range(len(txts)):
                 txt = txts[i]
-                self.screen.blit(self.police.render(txt, True, (255, 255, 255)), (820, y + i * 70))
+                self.screen.blit(self.police.render(txt, True, (255, 255, 255)), (125, y + i * 70))
         else:
             txts = ["Tir puissant :", "", "- Ce tir n'atteint que les obstacles lointains.", "- Il ne peut pas y avoir de contact avec", "les obstacles proches ou situés", "à moyenne portée.", "", "Exemple : poubelle ..."]
             y = 165
-            self.screen.blit(self.img2, (125, 125))
+            # self.screen.blit(self.img2, (125, 125))
             for i in range(len(txts)):
                 txt = txts[i]
-                self.screen.blit(self.police.render(txt, True, (255, 255, 255)), (820, y + i * 70))
+                self.screen.blit(self.police.render(txt, True, (255, 255, 255)), (125, y + i * 70))
 
     def est_dessus(self, h):
         return False
